@@ -1,8 +1,6 @@
-# Wusul - وصول
+# DoorPasses
 
 > Complete Digital Access Control Ecosystem for MENA Region
->
-> منصة التحكم في الوصول الرقمي المتكاملة لمنطقة الشرق الأوسط وشمال إفريقيا
 
 [![Node.js](https://img.shields.io/badge/Node.js-20.x-green.svg)](https://nodejs.org/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.x-blue.svg)](https://www.typescriptlang.org/)
@@ -11,7 +9,7 @@
 
 ## Overview
 
-Wusul is a complete digital access control ecosystem that enables businesses across the MENA region to issue and manage NFC-based digital access credentials through Apple Wallet and Google Wallet. The platform works with existing MIFARE DESFire and HID Seos readers without requiring hardware replacement.
+DoorPasses is a complete digital access control ecosystem that enables businesses across the MENA region to issue and manage NFC-based digital access credentials through Apple Wallet and Google Wallet. The platform works with existing MIFARE DESFire and HID Seos readers without requiring hardware replacement.
 
 This monorepo contains:
 - **API Platform**: Production-ready REST API for access control management
@@ -35,7 +33,7 @@ This monorepo contains:
 This is an Nx monorepo organized as follows:
 
 ```
-wusul/
+doorpasses/
 ├── apps/
 │   ├── api/                  # REST API Platform
 │   │   ├── src/
@@ -108,8 +106,8 @@ wusul/
 1. **Clone the repository**
 
 ```bash
-git clone https://github.com/mohammedzamakhan/wusul.git
-cd wusul
+git clone https://github.com/mohammedzamakhan/doorpasses.git
+cd doorpasses
 ```
 
 2. **Install dependencies**
@@ -129,7 +127,7 @@ Edit `apps/api/.env` with your configuration:
 ```env
 NODE_ENV=development
 PORT=3000
-DATABASE_URL="postgresql://wusul:wusul_password@localhost:5432/wusul_db"
+DATABASE_URL="postgresql://doorpasses:doorpasses_password@localhost:5432/doorpasses_db"
 REDIS_HOST=localhost
 REDIS_PORT=6379
 
@@ -147,7 +145,7 @@ npm run docker:up
 This starts:
 - PostgreSQL database on port 5432
 - Redis cache on port 6379
-- Wusul API on port 3000
+- DoorPasses API on port 3000
 
 5. **Run database migrations**
 
@@ -176,16 +174,16 @@ npm test
 #### Node.js/TypeScript
 
 ```bash
-npm install wusul
+npm install doorpasses
 ```
 
 ```typescript
-import { WusulClient } from 'wusul';
+import { DoorPassesClient } from 'doorpasses';
 
-const client = new WusulClient({
+const client = new DoorPassesClient({
   accountId: 'your-account-id',
   sharedSecret: 'your-shared-secret',
-  baseUrl: 'https://api.wusul.com'
+  baseUrl: 'https://api.doorpasses.com'
 });
 
 // Issue an access pass
@@ -199,13 +197,13 @@ const pass = await client.accessPasses.create({
 #### PHP
 
 ```bash
-composer require wusul/wusul-php
+composer require doorpasses/doorpasses-php
 ```
 
 ```php
-use Wusul\WusulClient;
+use DoorPasses\DoorPassesClient;
 
-$client = new WusulClient([
+$client = new DoorPassesClient([
     'account_id' => 'your-account-id',
     'shared_secret' => 'your-shared-secret'
 ]);
@@ -219,13 +217,13 @@ $pass = $client->accessPasses->create([
 #### Python
 
 ```bash
-pip install wusul
+pip install doorpasses
 ```
 
 ```python
-from wusul import WusulClient
+from doorpasses import DoorPassesClient
 
-client = WusulClient(
+client = DoorPassesClient(
     account_id='your-account-id',
     shared_secret='your-shared-secret'
 )
@@ -239,16 +237,16 @@ pass_data = client.access_passes.create(
 #### Rust
 
 ```bash
-cargo add wusul
+cargo add doorpasses
 cargo add tokio --features full
 ```
 
 ```rust
-use wusul::{Wusul, types::IssueAccessPassParams};
+use doorpasses::{DoorPasses, types::IssueAccessPassParams};
 
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn std::error::Error>> {
-    let client = Wusul::new(
+    let client = DoorPasses::new(
         "your-account-id".to_string(),
         "your-shared-secret".to_string()
     )?;
@@ -267,11 +265,11 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 }
 ```
 
-For detailed SDK documentation, see the respective package README files or visit our [documentation site](https://wusul.com/docs).
+For detailed SDK documentation, see the respective package README files or visit our [documentation site](https://doorpasses.com/docs).
 
 ## API Documentation
 
-For complete API documentation, visit our [interactive API docs](https://wusul.com/docs) or see [API_DOCUMENTATION.md](./API_DOCUMENTATION.md).
+For complete API documentation, visit our [interactive API docs](https://doorpasses.com/docs) or see [API_DOCUMENTATION.md](./API_DOCUMENTATION.md).
 
 ### Quick API Example
 
@@ -290,7 +288,7 @@ curl -X POST http://localhost:3000/v1/access-passes \
 
 ### Authentication
 
-Wusul uses dual authentication:
+DoorPasses uses dual authentication:
 - **X-ACCT-ID**: Your account identifier
 - **X-PAYLOAD-SIG**: SHA256 signature of base64-encoded payload
 
@@ -388,7 +386,7 @@ See [CONTRIBUTING.md](./CONTRIBUTING.md) for guidelines on adding new language S
 
 ```bash
 # Build production image
-docker build -f apps/api/Dockerfile -t wusul-api:latest .
+docker build -f apps/api/Dockerfile -t doorpasses-api:latest .
 
 # Run with Docker Compose
 docker-compose up -d
@@ -473,7 +471,7 @@ packages/*-sdk → (none - each SDK is independent)
 
 ## Resources
 
-- **Documentation**: [wusul.com/docs](https://wusul.com/docs)
+- **Documentation**: [doorpasses.com/docs](https://doorpasses.com/docs)
 - **API Reference**: [API_DOCUMENTATION.md](./API_DOCUMENTATION.md)
 - **Quick Start Guide**: [QUICKSTART.md](./QUICKSTART.md)
 - **Contributing Guide**: [CONTRIBUTING.md](./CONTRIBUTING.md)
@@ -491,14 +489,14 @@ This project is actively maintained. Contributions are welcome! Please read [CON
 ## Support
 
 For support and inquiries:
-- **Email**: support@wusul.com
-- **Website**: [wusul.com](https://wusul.com)
-- **Documentation**: [wusul.com/docs](https://wusul.com/docs)
-- **Issues**: [GitHub Issues](https://github.com/mohammedzamakhan/wusul/issues)
+- **Email**: support@doorpasses.com
+- **Website**: [doorpasses.com](https://doorpasses.com)
+- **Documentation**: [doorpasses.com/docs](https://doorpasses.com/docs)
+- **Issues**: [GitHub Issues](https://github.com/mohammedzamakhan/doorpasses/issues)
 
 ## License
 
-Copyright © 2025 Wusul. All rights reserved.
+Copyright © 2025 DoorPasses. All rights reserved.
 
 Licensed under UNLICENSED. See the LICENSE file for details.
 

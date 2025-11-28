@@ -1,11 +1,11 @@
 ---
 title: 'Webhooks'
-description: 'Receive real-time notifications for events in your Wusul account'
+description: 'Receive real-time notifications for events in your DoorPasses account'
 ---
 
 ## Overview
 
-Webhooks allow you to receive real-time HTTP notifications when events occur in your Wusul account. Instead of polling the API for changes, Wusul will push updates to your server automatically.
+Webhooks allow you to receive real-time HTTP notifications when events occur in your DoorPasses account. Instead of polling the API for changes, DoorPasses will push updates to your server automatically.
 
 ## CloudEvents Format
 
@@ -15,7 +15,7 @@ All webhook payloads follow the [CloudEvents 1.0](https://cloudevents.io/) speci
 {
   "specversion": "1.0",
   "id": "unique-event-id-12345",
-  "source": "wusul",
+  "source": "doorpasses",
   "type": "ag.access_pass.issued",
   "datacontenttype": "application/json",
   "time": "2025-01-15T10:30:00Z",
@@ -36,7 +36,7 @@ All webhook payloads follow the [CloudEvents 1.0](https://cloudevents.io/) speci
 </ParamField>
 
 <ParamField path="source" type="string">
-  Source of the event (always "wusul")
+  Source of the event (always "doorpasses")
 </ParamField>
 
 <ParamField path="type" type="string">
@@ -216,7 +216,7 @@ All webhook payloads follow the [CloudEvents 1.0](https://cloudevents.io/) speci
     Create a publicly accessible HTTPS endpoint on your server to receive webhooks
   </Step>
   <Step title="Register the webhook">
-    Contact Wusul support to register your webhook URL and receive a secret token
+    Contact DoorPasses support to register your webhook URL and receive a secret token
   </Step>
   <Step title="Validate the signature">
     Verify incoming webhooks using the provided secret token
@@ -351,7 +351,7 @@ async function handleAccessPassExpired(data) {
 
 ## Retry Behavior
 
-If your endpoint doesn't respond with a 2xx status code, Wusul will retry the webhook delivery:
+If your endpoint doesn't respond with a 2xx status code, DoorPasses will retry the webhook delivery:
 
 <Steps>
   <Step title="Immediate retry">

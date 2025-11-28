@@ -2,21 +2,21 @@ use chrono::{DateTime, Utc};
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 
-/// Configuration for the Wusul client
+/// Configuration for the DoorPasses client
 #[derive(Debug, Clone)]
-pub struct WusulConfig {
+pub struct DoorPassesConfig {
     pub account_id: String,
     pub shared_secret: String,
     pub base_url: String,
     pub timeout: std::time::Duration,
 }
 
-impl WusulConfig {
+impl DoorPassesConfig {
     pub fn new(account_id: String, shared_secret: String) -> Self {
         Self {
             account_id,
             shared_secret,
-            base_url: "https://api.wusul.io".to_string(),
+            base_url: "https://api.doorpasses.io".to_string(),
             timeout: std::time::Duration::from_secs(30),
         }
     }

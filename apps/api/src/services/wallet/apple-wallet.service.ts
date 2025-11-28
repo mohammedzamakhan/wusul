@@ -58,11 +58,11 @@ export class AppleWalletService {
         },
         {
           // Pass Type Identifier (must match certificate)
-          passTypeIdentifier: process.env.APPLE_PASS_TYPE_ID || 'pass.com.wusul.access',
+          passTypeIdentifier: process.env.APPLE_PASS_TYPE_ID || 'pass.com.doorpasses.access',
           teamIdentifier: process.env.APPLE_TEAM_ID || '',
           serialNumber: accessPass.exId,
           description: accessPass.cardTemplate.name,
-          organizationName: 'Wusul',
+          organizationName: 'DoorPasses',
 
           // Visual appearance
           backgroundColor: accessPass.cardTemplate.backgroundColor || 'rgb(33, 150, 243)',
@@ -97,7 +97,7 @@ export class AppleWalletService {
           }),
 
           // Web service for dynamic updates
-          webServiceURL: `${process.env.API_BASE_URL || 'https://api.wusul.com'}/v1/wallet/apple`,
+          webServiceURL: `${process.env.API_BASE_URL || 'https://api.doorpasses.com'}/v1/wallet/apple`,
           authenticationToken: accessPass.exId,
         }
       );

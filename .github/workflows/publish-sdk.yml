@@ -69,16 +69,16 @@ jobs:
         run: |
           echo "## 📦 Node SDK Published" >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY
-          echo "The Wusul Node SDK has been successfully published to NPM!" >> $GITHUB_STEP_SUMMARY
+          echo "The DoorPasses Node SDK has been successfully published to NPM!" >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY
           echo "### Installation" >> $GITHUB_STEP_SUMMARY
           echo '```bash' >> $GITHUB_STEP_SUMMARY
-          echo "npm install wusul" >> $GITHUB_STEP_SUMMARY
+          echo "npm install doorpasses" >> $GITHUB_STEP_SUMMARY
           echo '```' >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY
           PACKAGE_VERSION=$(node -p "require('./packages/node-sdk/package.json').version")
           echo "**Version:** $PACKAGE_VERSION" >> $GITHUB_STEP_SUMMARY
-          echo "**Package:** [wusul](https://www.npmjs.com/package/wusul)" >> $GITHUB_STEP_SUMMARY
+          echo "**Package:** [doorpasses](https://www.npmjs.com/package/doorpasses)" >> $GITHUB_STEP_SUMMARY
 
   publish-php-sdk:
     name: Publish PHP SDK to Packagist
@@ -126,11 +126,11 @@ jobs:
         run: |
           echo "## 📦 PHP SDK Published" >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY
-          echo "The Wusul PHP SDK is ready for publishing to Packagist!" >> $GITHUB_STEP_SUMMARY
+          echo "The DoorPasses PHP SDK is ready for publishing to Packagist!" >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY
           echo "### Installation" >> $GITHUB_STEP_SUMMARY
           echo '```bash' >> $GITHUB_STEP_SUMMARY
-          echo "composer require wusul/wusul-php" >> $GITHUB_STEP_SUMMARY
+          echo "composer require doorpasses/doorpasses-php" >> $GITHUB_STEP_SUMMARY
           echo '```' >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY
           echo "**Note:** Packagist automatically syncs from GitHub releases." >> $GITHUB_STEP_SUMMARY
@@ -179,20 +179,20 @@ jobs:
         run: |
           echo "## 📦 Java SDK Published" >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY
-          echo "The Wusul Java SDK is ready for publishing to Maven Central!" >> $GITHUB_STEP_SUMMARY
+          echo "The DoorPasses Java SDK is ready for publishing to Maven Central!" >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY
           echo "### Maven Installation" >> $GITHUB_STEP_SUMMARY
           echo '```xml' >> $GITHUB_STEP_SUMMARY
           echo "<dependency>" >> $GITHUB_STEP_SUMMARY
-          echo "    <groupId>io.wusul</groupId>" >> $GITHUB_STEP_SUMMARY
-          echo "    <artifactId>wusul-java-sdk</artifactId>" >> $GITHUB_STEP_SUMMARY
+          echo "    <groupId>io.doorpasses</groupId>" >> $GITHUB_STEP_SUMMARY
+          echo "    <artifactId>doorpasses-java-sdk</artifactId>" >> $GITHUB_STEP_SUMMARY
           echo "    <version>1.0.0</version>" >> $GITHUB_STEP_SUMMARY
           echo "</dependency>" >> $GITHUB_STEP_SUMMARY
           echo '```' >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY
           echo "### Gradle Installation" >> $GITHUB_STEP_SUMMARY
           echo '```gradle' >> $GITHUB_STEP_SUMMARY
-          echo "implementation 'io.wusul:wusul-java-sdk:1.0.0'" >> $GITHUB_STEP_SUMMARY
+          echo "implementation 'io.doorpasses:doorpasses-java-sdk:1.0.0'" >> $GITHUB_STEP_SUMMARY
           echo '```' >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY
           echo "**Note:** Publishing to Maven Central requires additional setup." >> $GITHUB_STEP_SUMMARY
@@ -252,16 +252,16 @@ jobs:
         run: |
           echo "## 📦 Go SDK Published" >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY
-          echo "The Wusul Go SDK is ready for use!" >> $GITHUB_STEP_SUMMARY
+          echo "The DoorPasses Go SDK is ready for use!" >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY
           echo "### Installation" >> $GITHUB_STEP_SUMMARY
           echo '```bash' >> $GITHUB_STEP_SUMMARY
-          echo "go get github.com/mohammedzamakhan/wusul/packages/go-sdk" >> $GITHUB_STEP_SUMMARY
+          echo "go get github.com/mohammedzamakhan/doorpasses/packages/go-sdk" >> $GITHUB_STEP_SUMMARY
           echo '```' >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY
           echo "### Import in your code" >> $GITHUB_STEP_SUMMARY
           echo '```go' >> $GITHUB_STEP_SUMMARY
-          echo 'import wusul "github.com/mohammedzamakhan/wusul/packages/go-sdk"' >> $GITHUB_STEP_SUMMARY
+          echo 'import doorpasses "github.com/mohammedzamakhan/doorpasses/packages/go-sdk"' >> $GITHUB_STEP_SUMMARY
           echo '```' >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY
           echo "**Note:** Go modules are distributed via GitHub." >> $GITHUB_STEP_SUMMARY
@@ -271,7 +271,7 @@ jobs:
           echo "To publish a new version:" >> $GITHUB_STEP_SUMMARY
           echo "1. Tag the release: \`git tag packages/go-sdk/v1.0.0\`" >> $GITHUB_STEP_SUMMARY
           echo "2. Push the tag: \`git push origin packages/go-sdk/v1.0.0\`" >> $GITHUB_STEP_SUMMARY
-          echo "3. Users can then install with: \`go get github.com/mohammedzamakhan/wusul/packages/go-sdk@v1.0.0\`" >> $GITHUB_STEP_SUMMARY
+          echo "3. Users can then install with: \`go get github.com/mohammedzamakhan/doorpasses/packages/go-sdk@v1.0.0\`" >> $GITHUB_STEP_SUMMARY
 
   publish-python-sdk:
     name: Publish Python SDK to PyPI
@@ -329,16 +329,16 @@ jobs:
         run: |
           echo "## 📦 Python SDK Published" >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY
-          echo "The Wusul Python SDK has been successfully published to PyPI!" >> $GITHUB_STEP_SUMMARY
+          echo "The DoorPasses Python SDK has been successfully published to PyPI!" >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY
           echo "### Installation" >> $GITHUB_STEP_SUMMARY
           echo '```bash' >> $GITHUB_STEP_SUMMARY
-          echo "pip install wusul" >> $GITHUB_STEP_SUMMARY
+          echo "pip install doorpasses" >> $GITHUB_STEP_SUMMARY
           echo '```' >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY
           PACKAGE_VERSION=$(python -c "import tomli; print(tomli.load(open('packages/python-sdk/pyproject.toml', 'rb'))['project']['version'])")
           echo "**Version:** $PACKAGE_VERSION" >> $GITHUB_STEP_SUMMARY
-          echo "**Package:** [wusul](https://pypi.org/project/wusul/)" >> $GITHUB_STEP_SUMMARY
+          echo "**Package:** [doorpasses](https://pypi.org/project/doorpasses/)" >> $GITHUB_STEP_SUMMARY
 
   publish-ruby-sdk:
     name: Publish Ruby SDK to RubyGems
@@ -378,12 +378,12 @@ jobs:
         run: |
           cd packages/ruby-sdk
           # Update version in version.rb
-          sed -i "s/VERSION = '[^']*'/VERSION = '${{ github.event.inputs.version }}'/" lib/wusul/version.rb
+          sed -i "s/VERSION = '[^']*'/VERSION = '${{ github.event.inputs.version }}'/" lib/doorpasses/version.rb
 
       - name: Build gem
         run: |
           cd packages/ruby-sdk
-          gem build wusul.gemspec
+          gem build doorpasses.gemspec
 
       - name: Publish to RubyGems
         run: |
@@ -394,7 +394,7 @@ jobs:
           :rubygems_api_key: ${{ secrets.RUBYGEMS_API_KEY }}
           EOF
           chmod 0600 ~/.gem/credentials
-          gem push wusul-*.gem
+          gem push doorpasses-*.gem
         env:
           GEM_HOST_API_KEY: ${{ secrets.RUBYGEMS_API_KEY }}
 
@@ -402,18 +402,18 @@ jobs:
         run: |
           echo "## 📦 Ruby SDK Published" >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY
-          echo "The Wusul Ruby SDK has been successfully published to RubyGems!" >> $GITHUB_STEP_SUMMARY
+          echo "The DoorPasses Ruby SDK has been successfully published to RubyGems!" >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY
           echo "### Installation" >> $GITHUB_STEP_SUMMARY
           echo '```bash' >> $GITHUB_STEP_SUMMARY
-          echo "gem install wusul" >> $GITHUB_STEP_SUMMARY
+          echo "gem install doorpasses" >> $GITHUB_STEP_SUMMARY
           echo '```' >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY
           echo "Or add to your Gemfile:" >> $GITHUB_STEP_SUMMARY
           echo '```ruby' >> $GITHUB_STEP_SUMMARY
-          echo "gem 'wusul'" >> $GITHUB_STEP_SUMMARY
+          echo "gem 'doorpasses'" >> $GITHUB_STEP_SUMMARY
           echo '```' >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY
-          PACKAGE_VERSION=$(ruby -e "require './packages/ruby-sdk/lib/wusul/version'; puts Wusul::VERSION")
+          PACKAGE_VERSION=$(ruby -e "require './packages/ruby-sdk/lib/doorpasses/version'; puts DoorPasses::VERSION")
           echo "**Version:** $PACKAGE_VERSION" >> $GITHUB_STEP_SUMMARY
-          echo "**Package:** [wusul](https://rubygems.org/gems/wusul)" >> $GITHUB_STEP_SUMMARY
+          echo "**Package:** [doorpasses](https://rubygems.org/gems/doorpasses)" >> $GITHUB_STEP_SUMMARY

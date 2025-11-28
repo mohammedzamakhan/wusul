@@ -23,7 +23,7 @@ async function startServer() {
     // Start server
     const server = app.listen(config.app.port, config.app.host, () => {
       logger.info(
-        `🚀 Wusul API server running on http://${config.app.host}:${config.app.port}`
+        `🚀 DoorPasses API server running on http://${config.app.host}:${config.app.port}`
       );
       logger.info(`📝 Environment: ${config.app.env}`);
       logger.info(`🌍 Region: MENA`);

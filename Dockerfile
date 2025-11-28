@@ -1,4 +1,4 @@
-# Multi-stage build for Wusul API
+# Multi-stage build for DoorPasses API
 FROM node:20-alpine AS builder
 
 # Set working directory
@@ -42,14 +42,14 @@ COPY --from=builder /app/dist ./dist
 COPY --from=builder /app/node_modules/.prisma ./node_modules/.prisma
 
 # Create non-root user
-RUN addgroup -g 1001 -S wusul && \
-    adduser -S wusul -u 1001
+RUN addgroup -g 1001 -S doorpasses && \
+    adduser -S doorpasses -u 1001
 
 # Change ownership
-RUN chown -R wusul:wusul /app
+RUN chown -R doorpasses:doorpasses /app
 
 # Switch to non-root user
-USER wusul
+USER doorpasses
 
 # Expose port
 EXPOSE 3000

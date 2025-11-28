@@ -1,4 +1,4 @@
-package wusul
+package doorpasses
 
 import (
 	"testing"

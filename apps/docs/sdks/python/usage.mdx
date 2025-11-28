@@ -1,18 +1,18 @@
 ---
 title: 'Usage Guide'
-description: 'How to use the Wusul Python SDK'
+description: 'How to use the DoorPasses Python SDK'
 ---
 
 ## Client Initialization
 
-Initialize the Wusul client with your credentials:
+Initialize the DoorPasses client with your credentials:
 
 ```python
-from wusul import WusulClient
+from doorpasses import DoorPassesClient
 
-client = WusulClient(
-    account_id=os.environ['WUSUL_ACCOUNT_ID'],
-    shared_secret=os.environ['WUSUL_SHARED_SECRET']
+client = DoorPassesClient(
+    account_id=os.environ['DOORPASSES_ACCOUNT_ID'],
+    shared_secret=os.environ['DOORPASSES_SHARED_SECRET']
 )
 ```
 
@@ -209,7 +209,7 @@ print(f"Google Wallet URL: {google_url['data']['url']}")
 The SDK raises specific exception types for different scenarios:
 
 ```python
-from wusul import WusulClient, ValidationError, UnauthorizedError, WusulError
+from doorpasses import DoorPassesClient, ValidationError, UnauthorizedError, DoorPassesError
 
 try:
     pass_data = client.access_passes.create(data)
@@ -219,7 +219,7 @@ except ValidationError as e:
 except UnauthorizedError as e:
     print(f'Authentication failed: {e.message}')
     # Check credentials
-except WusulError as e:
+except DoorPassesError as e:
     print(f'API error: {e.code} - {e.message}')
     # Handle other API errors
 except Exception as e:
@@ -282,9 +282,9 @@ except Exception as e:
 Set a custom timeout for requests:
 
 ```python
-client = WusulClient(
-    account_id=os.environ['WUSUL_ACCOUNT_ID'],
-    shared_secret=os.environ['WUSUL_SHARED_SECRET'],
+client = DoorPassesClient(
+    account_id=os.environ['DOORPASSES_ACCOUNT_ID'],
+    shared_secret=os.environ['DOORPASSES_SHARED_SECRET'],
     timeout=60  # 60 seconds
 )
 ```
@@ -294,9 +294,9 @@ client = WusulClient(
 Configure automatic retries for failed requests:
 
 ```python
-client = WusulClient(
-    account_id=os.environ['WUSUL_ACCOUNT_ID'],
-    shared_secret=os.environ['WUSUL_SHARED_SECRET'],
+client = DoorPassesClient(
+    account_id=os.environ['DOORPASSES_ACCOUNT_ID'],
+    shared_secret=os.environ['DOORPASSES_SHARED_SECRET'],
     max_retries=5,
     retry_delay=2  # Initial delay in seconds
 )
@@ -307,10 +307,10 @@ client = WusulClient(
 Test your integration using the sandbox environment:
 
 ```python
-client = WusulClient(
-    account_id=os.environ['WUSUL_SANDBOX_ACCOUNT_ID'],
-    shared_secret=os.environ['WUSUL_SANDBOX_SECRET'],
-    base_url='https://sandbox.wusul.com'
+client = DoorPassesClient(
+    account_id=os.environ['DOORPASSES_SANDBOX_ACCOUNT_ID'],
+    shared_secret=os.environ['DOORPASSES_SANDBOX_SECRET'],
+    base_url='https://sandbox.doorpasses.com'
 )
 ```
 
@@ -320,12 +320,12 @@ The SDK supports async/await for non-blocking operations:
 
 ```python
 import asyncio
-from wusul import AsyncWusulClient
+from doorpasses import AsyncDoorPassesClient
 
 async def main():
-    client = AsyncWusulClient(
-        account_id=os.environ['WUSUL_ACCOUNT_ID'],
-        shared_secret=os.environ['WUSUL_SHARED_SECRET']
+    client = AsyncDoorPassesClient(
+        account_id=os.environ['DOORPASSES_ACCOUNT_ID'],
+        shared_secret=os.environ['DOORPASSES_SHARED_SECRET']
     )
 
     # All methods are async
@@ -342,12 +342,12 @@ asyncio.run(main())
 The SDK provides full type hints for better IDE support:
 
 ```python
-from wusul import WusulClient
-from wusul.types import CreateAccessPassRequest, AccessPass
+from doorpasses import DoorPassesClient
+from doorpasses.types import CreateAccessPassRequest, AccessPass
 
-client = WusulClient(
-    account_id=os.environ['WUSUL_ACCOUNT_ID'],
-    shared_secret=os.environ['WUSUL_SHARED_SECRET']
+client = DoorPassesClient(
+    account_id=os.environ['DOORPASSES_ACCOUNT_ID'],
+    shared_secret=os.environ['DOORPASSES_SHARED_SECRET']
 )
 
 request: CreateAccessPassRequest = {
@@ -371,7 +371,7 @@ access_pass: AccessPass = response['data']
     Always wrap API calls in try-except blocks
   </Card>
   <Card title="Async Operations" icon="clock">
-    Use AsyncWusulClient for high-throughput applications
+    Use AsyncDoorPassesClient for high-throughput applications
   </Card>
   <Card title="Idempotency" icon="rotate">
     Store pass IDs to avoid duplicate creations
@@ -405,7 +405,7 @@ access_pass: AccessPass = response['data']
   <Card
     title="GitHub"
     icon="github"
-    href="https://github.com/wusul/python-sdk"
+    href="https://github.com/doorpasses/python-sdk"
   >
     View source code and report issues
   </Card>

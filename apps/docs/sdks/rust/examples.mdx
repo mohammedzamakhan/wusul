@@ -1,6 +1,6 @@
 ---
 title: 'Examples'
-description: 'Code examples for the Wusul Rust SDK'
+description: 'Code examples for the DoorPasses Rust SDK'
 ---
 
 ## Complete Employee Onboarding
@@ -8,13 +8,13 @@ description: 'Code examples for the Wusul Rust SDK'
 This example demonstrates issuing access passes for new employees:
 
 ```rust
-use wusul::{Wusul, types::{IssueAccessPassParams, Classification}};
+use doorpasses::{DoorPasses, types::{IssueAccessPassParams, Classification}};
 
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn std::error::Error>> {
-    let client = Wusul::new(
-        std::env::var("WUSUL_ACCOUNT_ID")?,
-        std::env::var("WUSUL_SHARED_SECRET")?
+    let client = DoorPasses::new(
+        std::env::var("DOORPASSES_ACCOUNT_ID")?,
+        std::env::var("DOORPASSES_SHARED_SECRET")?
     )?;
 
     // New employee data
@@ -51,13 +51,13 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 Process multiple passes with error handling:
 
 ```rust
-use wusul::{Wusul, types::{ListAccessPassesParams, AccessPassState}};
+use doorpasses::{DoorPasses, types::{ListAccessPassesParams, AccessPassState}};
 
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn std::error::Error>> {
-    let client = Wusul::new(
-        std::env::var("WUSUL_ACCOUNT_ID")?,
-        std::env::var("WUSUL_SHARED_SECRET")?
+    let client = DoorPasses::new(
+        std::env::var("DOORPASSES_ACCOUNT_ID")?,
+        std::env::var("DOORPASSES_SHARED_SECRET")?
     )?;
 
     // Get all active passes
@@ -89,8 +89,8 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 Enterprise feature for template management:
 
 ```rust
-use wusul::{
-    Wusul,
+use doorpasses::{
+    DoorPasses,
     types::{
         CreateCardTemplateParams, Platform, UseCase, Protocol,
         CardTemplateDesign, SupportInfo
@@ -99,9 +99,9 @@ use wusul::{
 
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn std::error::Error>> {
-    let client = Wusul::new(
-        std::env::var("WUSUL_ACCOUNT_ID")?,
-        std::env::var("WUSUL_SHARED_SECRET")?
+    let client = DoorPasses::new(
+        std::env::var("DOORPASSES_ACCOUNT_ID")?,
+        std::env::var("DOORPASSES_SHARED_SECRET")?
     )?;
 
     // Create template design
@@ -149,14 +149,14 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 Analyze access events:
 
 ```rust
-use wusul::{Wusul, types::ReadEventLogParams};
+use doorpasses::{DoorPasses, types::ReadEventLogParams};
 use std::collections::HashMap;
 
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn std::error::Error>> {
-    let client = Wusul::new(
-        std::env::var("WUSUL_ACCOUNT_ID")?,
-        std::env::var("WUSUL_SHARED_SECRET")?
+    let client = DoorPasses::new(
+        std::env::var("DOORPASSES_ACCOUNT_ID")?,
+        std::env::var("DOORPASSES_SHARED_SECRET")?
     )?;
 
     // Get last 30 days of events
@@ -189,10 +189,10 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 Comprehensive error handling:
 
 ```rust
-use wusul::{Wusul, types::IssueAccessPassParams, error::{WusulError, Result}};
+use doorpasses::{DoorPasses, types::IssueAccessPassParams, error::{DoorPassesError, Result}};
 
 async fn issue_pass_with_retry(
-    client: &Wusul,
+    client: &DoorPasses,
     params: IssueAccessPassParams,
     max_retries: u32,
 ) -> Result<String> {
@@ -203,12 +203,12 @@ async fn issue_pass_with_retry(
 
         match client.access_passes.issue(params.clone()).await {
             Ok(pass) => return Ok(pass.id),
-            Err(WusulError::RateLimitExceeded) if attempts < max_retries => {
+            Err(DoorPassesError::RateLimitExceeded) if attempts < max_retries => {
                 eprintln!("Rate limited, waiting before retry...");
                 tokio::time::sleep(tokio::time::Duration::from_secs(2)).await;
                 continue;
             }
-            Err(WusulError::Timeout) if attempts < max_retries => {
+            Err(DoorPassesError::Timeout) if attempts < max_retries => {
                 eprintln!("Request timeout, retrying...");
                 continue;
             }
@@ -219,9 +219,9 @@ async fn issue_pass_with_retry(
 
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn std::error::Error>> {
-    let client = Wusul::new(
-        std::env::var("WUSUL_ACCOUNT_ID")?,
-        std::env::var("WUSUL_SHARED_SECRET")?
+    let client = DoorPasses::new(
+        std::env::var("DOORPASSES_ACCOUNT_ID")?,
+        std::env::var("DOORPASSES_SHARED_SECRET")?
     )?;
 
     let params = IssueAccessPassParams {
@@ -246,23 +246,23 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 Process multiple operations concurrently:
 
 ```rust
-use wusul::{Wusul, types::IssueAccessPassParams};
+use doorpasses::{DoorPasses, types::IssueAccessPassParams};
 use tokio::task::JoinSet;
 
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn std::error::Error>> {
-    let client = Wusul::new(
-        std::env::var("WUSUL_ACCOUNT_ID")?,
-        std::env::var("WUSUL_SHARED_SECRET")?
+    let client = DoorPasses::new(
+        std::env::var("DOORPASSES_ACCOUNT_ID")?,
+        std::env::var("DOORPASSES_SHARED_SECRET")?
     )?;
 
     let mut tasks = JoinSet::new();
 
     // Issue multiple passes concurrently
     for i in 1..=10 {
-        let client_clone = Wusul::new(
-            std::env::var("WUSUL_ACCOUNT_ID")?,
-            std::env::var("WUSUL_SHARED_SECRET")?
+        let client_clone = DoorPasses::new(
+            std::env::var("DOORPASSES_ACCOUNT_ID")?,
+            std::env::var("DOORPASSES_SHARED_SECRET")?
         )?;
 
         tasks.spawn(async move {
@@ -312,14 +312,14 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 Example of structuring code for testability:
 
 ```rust
-use wusul::{Wusul, types::{IssueAccessPassParams, AccessPass}, error::Result};
+use doorpasses::{DoorPasses, types::{IssueAccessPassParams, AccessPass}, error::Result};
 
 pub struct PassManager {
-    client: Wusul,
+    client: DoorPasses,
 }
 
 impl PassManager {
-    pub fn new(client: Wusul) -> Self {
+    pub fn new(client: DoorPasses) -> Self {
         Self { client }
     }
 
@@ -345,9 +345,9 @@ impl PassManager {
 
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn std::error::Error>> {
-    let client = Wusul::new(
-        std::env::var("WUSUL_ACCOUNT_ID")?,
-        std::env::var("WUSUL_SHARED_SECRET")?
+    let client = DoorPasses::new(
+        std::env::var("DOORPASSES_ACCOUNT_ID")?,
+        std::env::var("DOORPASSES_SHARED_SECRET")?
     )?;
 
     let manager = PassManager::new(client);
@@ -366,7 +366,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 
 ## More Examples
 
-Find more examples in the [GitHub repository](https://github.com/mohammedzamakhan/wusul/tree/main/packages/rust-sdk/examples):
+Find more examples in the [GitHub repository](https://github.com/mohammedzamakhan/doorpasses/tree/main/packages/rust-sdk/examples):
 
 - `basic_usage.rs` - Getting started example
 - `access_passes.rs` - Complete access pass management
@@ -374,10 +374,10 @@ Find more examples in the [GitHub repository](https://github.com/mohammedzamakha
 ## Next Steps
 
 <CardGroup cols={2}>
-  <Card title="API Reference" icon="book" href="https://docs.rs/wusul">
+  <Card title="API Reference" icon="book" href="https://docs.rs/doorpasses">
     View full API documentation
   </Card>
-  <Card title="GitHub Repository" icon="github" href="https://github.com/mohammedzamakhan/wusul">
+  <Card title="GitHub Repository" icon="github" href="https://github.com/mohammedzamakhan/doorpasses">
     View source code
   </Card>
 </CardGroup>

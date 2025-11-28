@@ -1,9 +1,9 @@
 <?php
 
-namespace Wusul\Tests;
+namespace DoorPasses\Tests;
 
 use PHPUnit\Framework\TestCase;
-use Wusul\Client;
+use DoorPasses\Client;
 
 class ClientTest extends TestCase
 {
@@ -28,8 +28,8 @@ class ClientTest extends TestCase
         $client = new Client('account_id', 'shared_secret');
 
         $this->assertInstanceOf(Client::class, $client);
-        $this->assertInstanceOf(\Wusul\Resources\AccessPasses::class, $client->accessPasses);
-        $this->assertInstanceOf(\Wusul\Resources\Console::class, $client->console);
+        $this->assertInstanceOf(\DoorPasses\Resources\AccessPasses::class, $client->accessPasses);
+        $this->assertInstanceOf(\DoorPasses\Resources\Console::class, $client->console);
     }
 
     public function testConstructorWithCustomOptions(): void

@@ -1,14 +1,14 @@
-# Wusul Go SDK
+# DoorPasses Go SDK
 
-Official Go SDK for [Wusul](https://wusul.io) - Digital Access Control Platform for the MENA region.
+Official Go SDK for [DoorPasses](https://doorpasses.io) - Digital Access Control Platform for the MENA region.
 
-[![Go Reference](https://pkg.go.dev/badge/github.com/mohammedzamakhan/wusul/packages/go-sdk.svg)](https://pkg.go.dev/github.com/mohammedzamakhan/wusul/packages/go-sdk)
+[![Go Reference](https://pkg.go.dev/badge/github.com/mohammedzamakhan/doorpasses/packages/go-sdk.svg)](https://pkg.go.dev/github.com/mohammedzamakhan/doorpasses/packages/go-sdk)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
 ## Installation
 
 ```bash
-go get github.com/mohammedzamakhan/wusul/packages/go-sdk
+go get github.com/mohammedzamakhan/doorpasses/packages/go-sdk
 ```
 
 ## Quick Start
@@ -22,20 +22,20 @@ import (
     "os"
     "time"
 
-    wusul "github.com/mohammedzamakhan/wusul/packages/go-sdk"
+    doorpasses "github.com/mohammedzamakhan/doorpasses/packages/go-sdk"
 )
 
 func main() {
-    accountID := os.Getenv("WUSUL_ACCOUNT_ID")
-    sharedSecret := os.Getenv("WUSUL_SHARED_SECRET")
+    accountID := os.Getenv("DOORPASSES_ACCOUNT_ID")
+    sharedSecret := os.Getenv("DOORPASSES_SHARED_SECRET")
 
-    client, err := wusul.NewClient(accountID, sharedSecret, nil)
+    client, err := doorpasses.NewClient(accountID, sharedSecret, nil)
     if err != nil {
         log.Fatal(err)
     }
 
     // Issue an access pass
-    accessPass, err := client.AccessPasses.Issue(wusul.IssueAccessPassParams{
+    accessPass, err := client.AccessPasses.Issue(doorpasses.IssueAccessPassParams{
         CardTemplateID:  "template_123",
         FullName:        "John Doe",
         Email:           "john@example.com",
@@ -54,12 +54,12 @@ func main() {
 
 ## Authentication
 
-Wusul uses a dual authentication mechanism:
+DoorPasses uses a dual authentication mechanism:
 
 1. **X-ACCT-ID header**: Your static account ID
 2. **X-PAYLOAD-SIG header**: A SHA256 signature of your payload using your shared secret
 
-You can find both keys in your Wusul console on the API keys page. The SDK handles authentication automatically.
+You can find both keys in your DoorPasses console on the API keys page. The SDK handles authentication automatically.
 
 ## Usage
 
@@ -68,18 +68,18 @@ You can find both keys in your Wusul console on the API keys page. The SDK handl
 ```go
 import (
     "time"
-    wusul "github.com/mohammedzamakhan/wusul/packages/go-sdk"
+    doorpasses "github.com/mohammedzamakhan/doorpasses/packages/go-sdk"
 )
 
 // Basic initialization
-client, err := wusul.NewClient(accountID, sharedSecret, nil)
+client, err := doorpasses.NewClient(accountID, sharedSecret, nil)
 if err != nil {
     log.Fatal(err)
 }
 
 // With custom configuration
-client, err := wusul.NewClient(accountID, sharedSecret, &wusul.Config{
-    BaseURL: "https://api.wusul.io",
+client, err := doorpasses.NewClient(accountID, sharedSecret, &doorpasses.Config{
+    BaseURL: "https://api.doorpasses.io",
     Timeout: 60 * time.Second,
 })
 if err != nil {
@@ -92,8 +92,8 @@ if err != nil {
 #### Issue an Access Pass
 
 ```go
-fullTime := wusul.ClassificationFullTime
-accessPass, err := client.AccessPasses.Issue(wusul.IssueAccessPassParams{
+fullTime := doorpasses.ClassificationFullTime
+accessPass, err := client.AccessPasses.Issue(doorpasses.IssueAccessPassParams{
     CardTemplateID:  "template_123",
     EmployeeID:      "emp_456",
     FullName:        "Ahmed Al-Rashid",
@@ -122,7 +122,7 @@ fmt.Printf("Install URL: %s\n", accessPass.URL)
 
 ```go
 // List all access passes for a template
-passes, err := client.AccessPasses.List(&wusul.ListAccessPassesParams{
+passes, err := client.AccessPasses.List(&doorpasses.ListAccessPassesParams{
     TemplateID: "template_123",
 })
 if err != nil {
@@ -130,8 +130,8 @@ if err != nil {
 }
 
 // Filter by state
-activePasses, err := client.AccessPasses.List(&wusul.ListAccessPassesParams{
-    State: wusul.AccessPassStateActive,
+activePasses, err := client.AccessPasses.List(&doorpasses.ListAccessPassesParams{
+    State: doorpasses.AccessPassStateActive,
 })
 if err != nil {
     log.Fatal(err)
@@ -147,7 +147,7 @@ if err != nil {
 #### Update an Access Pass
 
 ```go
-updatedPass, err := client.AccessPasses.Update(wusul.UpdateAccessPassParams{
+updatedPass, err := client.AccessPasses.Update(doorpasses.UpdateAccessPassParams{
     AccessPassID:   "pass_123",
     FullName:       "Ahmed Al-Rashid (Updated)",
     Title:          "Senior Engineering Manager",
@@ -207,15 +207,15 @@ allowMultiple := true
 watchCount := 2
 iphoneCount := 3
 
-template, err := client.Console.CreateTemplate(wusul.CreateCardTemplateParams{
+template, err := client.Console.CreateTemplate(doorpasses.CreateCardTemplateParams{
     Name:                   "Employee Badge - Corporate",
-    Platform:               wusul.PlatformApple,
-    UseCase:                wusul.UseCaseEmployeeBadge,
-    Protocol:               wusul.ProtocolDesfire,
+    Platform:               doorpasses.PlatformApple,
+    UseCase:                doorpasses.UseCaseEmployeeBadge,
+    Protocol:               doorpasses.ProtocolDesfire,
     AllowOnMultipleDevices: &allowMultiple,
     WatchCount:             &watchCount,
     IPhoneCount:            &iphoneCount,
-    Design: &wusul.CardTemplateDesign{
+    Design: &doorpasses.CardTemplateDesign{
         BackgroundColor:     "#FFFFFF",
         LabelColor:          "#000000",
         LabelSecondaryColor: "#333333",
@@ -223,7 +223,7 @@ template, err := client.Console.CreateTemplate(wusul.CreateCardTemplateParams{
         LogoImage:           "[base64_encoded_image]",
         IconImage:           "[base64_encoded_image]",
     },
-    SupportInfo: &wusul.SupportInfo{
+    SupportInfo: &doorpasses.SupportInfo{
         SupportURL:            "https://help.company.sa",
         SupportPhoneNumber:    "+966112345678",
         SupportEmail:          "support@company.sa",
@@ -258,12 +258,12 @@ fmt.Printf("Template: %s\n", template.Name)
 allowMultiple := true
 watchCount := 3
 
-updatedTemplate, err := client.Console.UpdateTemplate(wusul.UpdateCardTemplateParams{
+updatedTemplate, err := client.Console.UpdateTemplate(doorpasses.UpdateCardTemplateParams{
     CardTemplateID:         "template_123",
     Name:                   "Employee Badge - Corporate (Updated)",
     AllowOnMultipleDevices: &allowMultiple,
     WatchCount:             &watchCount,
-    SupportInfo: &wusul.SupportInfo{
+    SupportInfo: &doorpasses.SupportInfo{
         SupportEmail: "newsupport@company.sa",
     },
 })
@@ -286,7 +286,7 @@ fmt.Println(resp.Message)
 
 ```go
 // Get all events
-events, err := client.Console.EventLog(wusul.ReadEventLogParams{
+events, err := client.Console.EventLog(doorpasses.ReadEventLogParams{
     CardTemplateID: "template_123",
 })
 if err != nil {
@@ -295,13 +295,13 @@ if err != nil {
 
 // Filter events
 thirtyDaysAgo := time.Now().AddDate(0, 0, -30)
-filteredEvents, err := client.Console.EventLog(wusul.ReadEventLogParams{
+filteredEvents, err := client.Console.EventLog(doorpasses.ReadEventLogParams{
     CardTemplateID: "template_123",
-    Filters: &wusul.EventLogFilters{
-        Device:    wusul.DeviceTypeMobile,
+    Filters: &doorpasses.EventLogFilters{
+        Device:    doorpasses.DeviceTypeMobile,
         StartDate: thirtyDaysAgo.Format(time.RFC3339),
         EndDate:   time.Now().Format(time.RFC3339),
-        EventType: wusul.EventTypeInstall,
+        EventType: doorpasses.EventTypeInstall,
     },
 })
 if err != nil {
@@ -328,7 +328,7 @@ fmt.Printf("API Status: %v\n", health)
 The SDK returns errors when API requests fail:
 
 ```go
-accessPass, err := client.AccessPasses.Issue(wusul.IssueAccessPassParams{
+accessPass, err := client.AccessPasses.Issue(doorpasses.IssueAccessPassParams{
     CardTemplateID: "invalid_template",
     FullName:       "Test User",
     CardNumber:     "12345",
@@ -347,9 +347,9 @@ if err != nil {
 The SDK provides full type safety with Go structs and constants:
 
 ```go
-import wusul "github.com/mohammedzamakhan/wusul/packages/go-sdk"
+import doorpasses "github.com/mohammedzamakhan/doorpasses/packages/go-sdk"
 
-params := wusul.IssueAccessPassParams{
+params := doorpasses.IssueAccessPassParams{
     CardTemplateID: "template_123",
     FullName:       "John Doe",
     CardNumber:     "12345",
@@ -357,7 +357,7 @@ params := wusul.IssueAccessPassParams{
     ExpirationDate: time.Now().AddDate(1, 0, 0).Format(time.RFC3339),
 }
 
-var accessPass *wusul.AccessPass
+var accessPass *doorpasses.AccessPass
 accessPass, err := client.AccessPasses.Issue(params)
 if err != nil {
     log.Fatal(err)
@@ -370,8 +370,8 @@ It's recommended to store your credentials in environment variables:
 
 ```bash
 # .env
-export WUSUL_ACCOUNT_ID=your_account_id
-export WUSUL_SHARED_SECRET=your_shared_secret
+export DOORPASSES_ACCOUNT_ID=your_account_id
+export DOORPASSES_SHARED_SECRET=your_shared_secret
 ```
 
 Then use them in your code:
@@ -383,13 +383,13 @@ import (
     "log"
     "os"
 
-    wusul "github.com/mohammedzamakhan/wusul/packages/go-sdk"
+    doorpasses "github.com/mohammedzamakhan/doorpasses/packages/go-sdk"
 )
 
 func main() {
-    client, err := wusul.NewClient(
-        os.Getenv("WUSUL_ACCOUNT_ID"),
-        os.Getenv("WUSUL_SHARED_SECRET"),
+    client, err := doorpasses.NewClient(
+        os.Getenv("DOORPASSES_ACCOUNT_ID"),
+        os.Getenv("DOORPASSES_SHARED_SECRET"),
         nil,
     )
     if err != nil {
@@ -406,13 +406,13 @@ Check out the [examples directory](../../examples) for complete working examples
 
 ## API Reference
 
-For detailed API documentation, visit [https://docs.wusul.io](https://docs.wusul.io)
+For detailed API documentation, visit [https://docs.doorpasses.io](https://docs.doorpasses.io)
 
 ## Support
 
-- Documentation: [https://docs.wusul.io](https://docs.wusul.io)
-- GitHub Issues: [https://github.com/mohammedzamakhan/wusul/issues](https://github.com/mohammedzamakhan/wusul/issues)
-- Email: support@wusul.io
+- Documentation: [https://docs.doorpasses.io](https://docs.doorpasses.io)
+- GitHub Issues: [https://github.com/mohammedzamakhan/doorpasses/issues](https://github.com/mohammedzamakhan/doorpasses/issues)
+- Email: support@doorpasses.io
 
 ## License
 

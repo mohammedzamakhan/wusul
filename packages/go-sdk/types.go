@@ -1,8 +1,8 @@
-package wusul
+package doorpasses
 
 import "time"
 
-// Config represents configuration options for the Wusul client
+// Config represents configuration options for the DoorPasses client
 type Config struct {
 	AccountID    string
 	SharedSecret string

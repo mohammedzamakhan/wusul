@@ -1,13 +1,13 @@
 <?php
 
-namespace Wusul;
+namespace DoorPasses;
 
 use GuzzleHttp\Client as GuzzleClient;
 use GuzzleHttp\Exception\GuzzleException;
 use GuzzleHttp\Exception\RequestException;
 
 /**
- * HTTP client for making authenticated requests to the Wusul API
+ * HTTP client for making authenticated requests to the DoorPasses API
  */
 class HttpClient
 {
@@ -157,9 +157,9 @@ class HttpClient
             $response = $e->getResponse();
             $body = json_decode($response->getBody()->getContents(), true);
             $errorMessage = $body['error'] ?? $body['message'] ?? $e->getMessage();
-            throw new \Exception('Wusul API Error (' . $response->getStatusCode() . '): ' . $errorMessage);
+            throw new \Exception('DoorPasses API Error (' . $response->getStatusCode() . '): ' . $errorMessage);
         }
 
-        throw new \Exception('No response received from Wusul API');
+        throw new \Exception('No response received from DoorPasses API');
     }
 }

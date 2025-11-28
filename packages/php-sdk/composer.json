@@ -1,8 +1,8 @@
 {
-    "name": "wusul/wusul-php",
-    "description": "Official PHP SDK for Wusul - Digital Access Control Platform",
+    "name": "doorpasses/doorpasses-php",
+    "description": "Official PHP SDK for DoorPasses - Digital Access Control Platform",
     "keywords": [
-        "wusul",
+        "doorpasses",
         "access-control",
         "nfc",
         "digital-wallet",
@@ -16,8 +16,8 @@
     "license": "MIT",
     "authors": [
         {
-            "name": "Wusul Team",
-            "email": "support@wusul.io"
+            "name": "DoorPasses Team",
+            "email": "support@doorpasses.io"
         }
     ],
     "require": {
@@ -32,12 +32,12 @@
     },
     "autoload": {
         "psr-4": {
-            "Wusul\\": "src/"
+            "DoorPasses\\": "src/"
         }
     },
     "autoload-dev": {
         "psr-4": {
-            "Wusul\\Tests\\": "tests/"
+            "DoorPasses\\Tests\\": "tests/"
         }
     },
     "minimum-stability": "stable",

@@ -1,4 +1,4 @@
-"""Setup configuration for Wusul Python SDK."""
+"""Setup configuration for DoorPasses Python SDK."""
 from setuptools import setup
 
 setup()

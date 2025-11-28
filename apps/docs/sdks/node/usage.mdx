@@ -1,18 +1,18 @@
 ---
 title: 'Usage Guide'
-description: 'How to use the Wusul Node.js SDK'
+description: 'How to use the DoorPasses Node.js SDK'
 ---
 
 ## Client Initialization
 
-Initialize the Wusul client with your credentials:
+Initialize the DoorPasses client with your credentials:
 
 ```javascript
-const { WusulClient } = require('@wusul/node-sdk');
+const { DoorPassesClient } = require('@doorpasses/node-sdk');
 
-const client = new WusulClient({
-  accountId: process.env.WUSUL_ACCOUNT_ID,
-  sharedSecret: process.env.WUSUL_SHARED_SECRET
+const client = new DoorPassesClient({
+  accountId: process.env.DOORPASSES_ACCOUNT_ID,
+  sharedSecret: process.env.DOORPASSES_SHARED_SECRET
 });
 ```
 
@@ -213,7 +213,7 @@ console.log('Google Wallet URL:', googleUrl.data.url);
 The SDK throws specific error types for different scenarios:
 
 ```javascript
-const { WusulClient, WusulError, ValidationError, UnauthorizedError } = require('@wusul/node-sdk');
+const { DoorPassesClient, DoorPassesError, ValidationError, UnauthorizedError } = require('@doorpasses/node-sdk');
 
 try {
   const pass = await client.accessPasses.create(data);
@@ -224,7 +224,7 @@ try {
   } else if (error instanceof UnauthorizedError) {
     console.error('Authentication failed:', error.message);
     // Check credentials
-  } else if (error instanceof WusulError) {
+  } else if (error instanceof DoorPassesError) {
     console.error('API error:', error.code, error.message);
     // Handle other API errors
   } else {
@@ -289,9 +289,9 @@ try {
 Set a custom timeout for specific requests:
 
 ```javascript
-const client = new WusulClient({
-  accountId: process.env.WUSUL_ACCOUNT_ID,
-  sharedSecret: process.env.WUSUL_SHARED_SECRET,
+const client = new DoorPassesClient({
+  accountId: process.env.DOORPASSES_ACCOUNT_ID,
+  sharedSecret: process.env.DOORPASSES_SHARED_SECRET,
   timeout: 60000 // 60 seconds
 });
 ```
@@ -301,9 +301,9 @@ const client = new WusulClient({
 Configure automatic retries for failed requests:
 
 ```javascript
-const client = new WusulClient({
-  accountId: process.env.WUSUL_ACCOUNT_ID,
-  sharedSecret: process.env.WUSUL_SHARED_SECRET,
+const client = new DoorPassesClient({
+  accountId: process.env.DOORPASSES_ACCOUNT_ID,
+  sharedSecret: process.env.DOORPASSES_SHARED_SECRET,
   maxRetries: 5,
   retryDelay: 2000 // Initial delay in ms
 });
@@ -314,10 +314,10 @@ const client = new WusulClient({
 Test your integration using the sandbox environment:
 
 ```javascript
-const client = new WusulClient({
-  accountId: process.env.WUSUL_SANDBOX_ACCOUNT_ID,
-  sharedSecret: process.env.WUSUL_SANDBOX_SECRET,
-  baseUrl: 'https://sandbox.wusul.com'
+const client = new DoorPassesClient({
+  accountId: process.env.DOORPASSES_SANDBOX_ACCOUNT_ID,
+  sharedSecret: process.env.DOORPASSES_SANDBOX_SECRET,
+  baseUrl: 'https://sandbox.doorpasses.com'
 });
 ```
 
@@ -351,11 +351,11 @@ client.accessPasses.create(data)
 The SDK is written in TypeScript and provides full type definitions:
 
 ```typescript
-import { WusulClient, AccessPass, AccessPassState, CreateAccessPassRequest } from '@wusul/node-sdk';
+import { DoorPassesClient, AccessPass, AccessPassState, CreateAccessPassRequest } from '@doorpasses/node-sdk';
 
-const client = new WusulClient({
-  accountId: process.env.WUSUL_ACCOUNT_ID!,
-  sharedSecret: process.env.WUSUL_SHARED_SECRET!
+const client = new DoorPassesClient({
+  accountId: process.env.DOORPASSES_ACCOUNT_ID!,
+  sharedSecret: process.env.DOORPASSES_SHARED_SECRET!
 });
 
 const request: CreateAccessPassRequest = {
@@ -414,7 +414,7 @@ const state: AccessPassState = pass.state; // Type-safe enum
   <Card
     title="GitHub"
     icon="github"
-    href="https://github.com/wusul/node-sdk"
+    href="https://github.com/doorpasses/node-sdk"
   >
     View source code and report issues
   </Card>

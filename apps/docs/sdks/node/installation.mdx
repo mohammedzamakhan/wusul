@@ -1,6 +1,6 @@
 ---
 title: 'Installation'
-description: 'Install the Wusul Node.js SDK'
+description: 'Install the DoorPasses Node.js SDK'
 ---
 
 ## Requirements
@@ -14,15 +14,15 @@ Install the SDK using your preferred package manager:
 
 <CodeGroup>
 ```bash npm
-npm install @wusul/node-sdk
+npm install @doorpasses/node-sdk
 ```
 
 ```bash yarn
-yarn add @wusul/node-sdk
+yarn add @doorpasses/node-sdk
 ```
 
 ```bash pnpm
-pnpm add @wusul/node-sdk
+pnpm add @doorpasses/node-sdk
 ```
 </CodeGroup>
 
@@ -31,11 +31,11 @@ pnpm add @wusul/node-sdk
 The SDK is written in TypeScript and includes full type definitions out of the box. No additional `@types` packages are required.
 
 ```typescript
-import { WusulClient, AccessPass } from '@wusul/node-sdk';
+import { DoorPassesClient, AccessPass } from '@doorpasses/node-sdk';
 
-const client = new WusulClient({
-  accountId: process.env.WUSUL_ACCOUNT_ID!,
-  sharedSecret: process.env.WUSUL_SHARED_SECRET!
+const client = new DoorPassesClient({
+  accountId: process.env.DOORPASSES_ACCOUNT_ID!,
+  sharedSecret: process.env.DOORPASSES_SHARED_SECRET!
 });
 
 // Full type safety and autocomplete
@@ -53,12 +53,12 @@ Create a new file `app.js` (or `app.ts` for TypeScript):
 
 <CodeGroup>
 ```javascript JavaScript
-const { WusulClient } = require('@wusul/node-sdk');
+const { DoorPassesClient } = require('@doorpasses/node-sdk');
 
 // Initialize the client
-const client = new WusulClient({
-  accountId: process.env.WUSUL_ACCOUNT_ID,
-  sharedSecret: process.env.WUSUL_SHARED_SECRET
+const client = new DoorPassesClient({
+  accountId: process.env.DOORPASSES_ACCOUNT_ID,
+  sharedSecret: process.env.DOORPASSES_SHARED_SECRET
 });
 
 async function main() {
@@ -88,12 +88,12 @@ main();
 ```
 
 ```typescript TypeScript
-import { WusulClient } from '@wusul/node-sdk';
+import { DoorPassesClient } from '@doorpasses/node-sdk';
 
 // Initialize the client
-const client = new WusulClient({
-  accountId: process.env.WUSUL_ACCOUNT_ID!,
-  sharedSecret: process.env.WUSUL_SHARED_SECRET!
+const client = new DoorPassesClient({
+  accountId: process.env.DOORPASSES_ACCOUNT_ID!,
+  sharedSecret: process.env.DOORPASSES_SHARED_SECRET!
 });
 
 async function main(): Promise<void> {
@@ -128,8 +128,8 @@ main();
 Create a `.env` file in your project root:
 
 ```bash
-WUSUL_ACCOUNT_ID=your-account-id
-WUSUL_SHARED_SECRET=your-shared-secret
+DOORPASSES_ACCOUNT_ID=your-account-id
+DOORPASSES_SHARED_SECRET=your-shared-secret
 ```
 
 Install `dotenv` to load environment variables:
@@ -143,26 +143,26 @@ Load environment variables at the start of your application:
 ```javascript
 require('dotenv').config();
 
-const { WusulClient } = require('@wusul/node-sdk');
+const { DoorPassesClient } = require('@doorpasses/node-sdk');
 
-const client = new WusulClient({
-  accountId: process.env.WUSUL_ACCOUNT_ID,
-  sharedSecret: process.env.WUSUL_SHARED_SECRET
+const client = new DoorPassesClient({
+  accountId: process.env.DOORPASSES_ACCOUNT_ID,
+  sharedSecret: process.env.DOORPASSES_SHARED_SECRET
 });
 ```
 
 ## Configuration Options
 
 <ParamField path="accountId" type="string" required>
-  Your Wusul account ID
+  Your DoorPasses account ID
 </ParamField>
 
 <ParamField path="sharedSecret" type="string" required>
-  Your Wusul shared secret for authentication
+  Your DoorPasses shared secret for authentication
 </ParamField>
 
-<ParamField path="baseUrl" type="string" default="https://api.wusul.com">
-  API base URL (use `https://sandbox.wusul.com` for testing)
+<ParamField path="baseUrl" type="string" default="https://api.doorpasses.com">
+  API base URL (use `https://sandbox.doorpasses.com` for testing)
 </ParamField>
 
 <ParamField path="timeout" type="number" default="30000">
@@ -180,10 +180,10 @@ const client = new WusulClient({
 ### Advanced Configuration
 
 ```typescript
-const client = new WusulClient({
-  accountId: process.env.WUSUL_ACCOUNT_ID!,
-  sharedSecret: process.env.WUSUL_SHARED_SECRET!,
-  baseUrl: 'https://sandbox.wusul.com',
+const client = new DoorPassesClient({
+  accountId: process.env.DOORPASSES_ACCOUNT_ID!,
+  sharedSecret: process.env.DOORPASSES_SHARED_SECRET!,
+  baseUrl: 'https://sandbox.doorpasses.com',
   timeout: 60000,
   maxRetries: 5,
   retryDelay: 2000
@@ -195,11 +195,11 @@ const client = new WusulClient({
 Test that everything is working:
 
 ```javascript
-const { WusulClient } = require('@wusul/node-sdk');
+const { DoorPassesClient } = require('@doorpasses/node-sdk');
 
-const client = new WusulClient({
-  accountId: process.env.WUSUL_ACCOUNT_ID,
-  sharedSecret: process.env.WUSUL_SHARED_SECRET
+const client = new DoorPassesClient({
+  accountId: process.env.DOORPASSES_ACCOUNT_ID,
+  sharedSecret: process.env.DOORPASSES_SHARED_SECRET
 });
 
 // Test connection
@@ -235,7 +235,7 @@ client.accessPasses.list({ template_id: '0xt3mp14t3' })
   <Card
     title="GitHub"
     icon="github"
-    href="https://github.com/wusul/node-sdk"
+    href="https://github.com/doorpasses/node-sdk"
   >
     View source code
   </Card>
@@ -247,7 +247,7 @@ client.accessPasses.list({ template_id: '0xt3mp14t3' })
   <Accordion title="Module not found error">
     Make sure you've installed the package:
     ```bash
-    npm install @wusul/node-sdk
+    npm install @doorpasses/node-sdk
     ```
   </Accordion>
 
@@ -261,7 +261,7 @@ client.accessPasses.list({ template_id: '0xt3mp14t3' })
   <Accordion title="Authentication errors">
     Verify your credentials are correct and loaded from environment variables:
     ```javascript
-    console.log('Account ID:', process.env.WUSUL_ACCOUNT_ID);
+    console.log('Account ID:', process.env.DOORPASSES_ACCOUNT_ID);
     // Should not be undefined
     ```
   </Accordion>

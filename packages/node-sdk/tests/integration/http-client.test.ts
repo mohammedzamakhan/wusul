@@ -9,7 +9,7 @@ const mockedAxios = vi.mocked(axios, true);
 describe('HttpClient Integration Tests', () => {
   const testAccountId = 'test-account-123';
   const testSharedSecret = 'test-shared-secret-456';
-  const testBaseUrl = 'https://api.wusul.io';
+  const testBaseUrl = 'https://api.doorpasses.io';
   const testTimeout = 30000;
 
   let mockAxiosInstance: any;

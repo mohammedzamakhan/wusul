@@ -1,7 +1,7 @@
 {
   "name": "python-sdk",
   "$schema": "../../node_modules/nx/schemas/project-schema.json",
-  "sourceRoot": "packages/python-sdk/wusul",
+  "sourceRoot": "packages/python-sdk/doorpasses",
   "projectType": "library",
   "tags": ["sdk", "python"],
   "targets": {
@@ -29,7 +29,7 @@
     "test:coverage": {
       "executor": "nx:run-commands",
       "options": {
-        "command": "pytest --cov=wusul --cov-report=term-missing --cov-report=html --cov-report=xml",
+        "command": "pytest --cov=doorpasses --cov-report=term-missing --cov-report=html --cov-report=xml",
         "cwd": "packages/python-sdk"
       }
     },
@@ -37,8 +37,8 @@
       "executor": "nx:run-commands",
       "options": {
         "commands": [
-          "ruff check wusul tests",
-          "black --check wusul tests"
+          "ruff check doorpasses tests",
+          "black --check doorpasses tests"
         ],
         "cwd": "packages/python-sdk",
         "parallel": false
@@ -48,8 +48,8 @@
       "executor": "nx:run-commands",
       "options": {
         "commands": [
-          "ruff check --fix wusul tests",
-          "black wusul tests"
+          "ruff check --fix doorpasses tests",
+          "black doorpasses tests"
         ],
         "cwd": "packages/python-sdk",
         "parallel": false
@@ -58,7 +58,7 @@
     "typecheck": {
       "executor": "nx:run-commands",
       "options": {
-        "command": "mypy wusul",
+        "command": "mypy doorpasses",
         "cwd": "packages/python-sdk"
       }
     },

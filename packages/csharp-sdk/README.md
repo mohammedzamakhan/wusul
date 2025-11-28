@@ -1,8 +1,8 @@
-# Wusul C# SDK
+# DoorPasses C# SDK
 
-Official C# SDK for Wusul - Digital Access Control Platform (وصول)
+Official C# SDK for DoorPasses - Digital Access Control Platform
 
-[![NuGet](https://img.shields.io/nuget/v/Wusul.svg)](https://www.nuget.org/packages/Wusul/)
+[![NuGet](https://img.shields.io/nuget/v/DoorPasses.svg)](https://www.nuget.org/packages/DoorPasses/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
 ## Installation
@@ -10,26 +10,26 @@ Official C# SDK for Wusul - Digital Access Control Platform (وصول)
 Install the SDK via NuGet Package Manager:
 
 ```bash
-dotnet add package Wusul
+dotnet add package DoorPasses
 ```
 
 Or via Package Manager Console:
 
 ```powershell
-Install-Package Wusul
+Install-Package DoorPasses
 ```
 
 ## Quick Start
 
 ```csharp
-using Wusul;
-using Wusul.Models;
+using DoorPasses;
+using DoorPasses.Models;
 
 // Initialize the client
-var accountId = Environment.GetEnvironmentVariable("WUSUL_ACCOUNT_ID");
-var sharedSecret = Environment.GetEnvironmentVariable("WUSUL_SHARED_SECRET");
+var accountId = Environment.GetEnvironmentVariable("DOORPASSES_ACCOUNT_ID");
+var sharedSecret = Environment.GetEnvironmentVariable("DOORPASSES_SHARED_SECRET");
 
-var client = new WusulClient(accountId, sharedSecret);
+var client = new DoorPassesClient(accountId, sharedSecret);
 
 // Issue an access pass
 var accessPass = await client.AccessPasses.IssueAsync(new IssueAccessPassRequest
@@ -52,10 +52,10 @@ The SDK uses a dual authentication mechanism:
 1. **Account ID** - Sent in the `X-ACCT-ID` header
 2. **Shared Secret** - Used to sign requests with SHA256 in the `X-PAYLOAD-SIG` header
 
-You can find both keys in your Wusul console on the API keys page.
+You can find both keys in your DoorPasses console on the API keys page.
 
 ```csharp
-var client = new WusulClient(
+var client = new DoorPassesClient(
     accountId: "your-account-id",
     sharedSecret: "your-shared-secret"
 );
@@ -64,12 +64,12 @@ var client = new WusulClient(
 ### Custom Configuration
 
 ```csharp
-var client = new WusulClient(
+var client = new DoorPassesClient(
     accountId: "your-account-id",
     sharedSecret: "your-shared-secret",
-    config: new WusulConfig
+    config: new DoorPassesConfig
     {
-        BaseUrl = "https://api.wusul.io",
+        BaseUrl = "https://api.doorpasses.io",
         Timeout = 60000 // 60 seconds
     }
 );
@@ -279,16 +279,16 @@ foreach (var evt in events)
 
 ## Error Handling
 
-The SDK throws `WusulException` for API errors:
+The SDK throws `DoorPassesException` for API errors:
 
 ```csharp
-using Wusul.Http;
+using DoorPasses.Http;
 
 try
 {
     var accessPass = await client.AccessPasses.IssueAsync(request);
 }
-catch (WusulException ex)
+catch (DoorPassesException ex)
 {
     Console.WriteLine($"API Error: {ex.Message}");
 }
@@ -312,10 +312,10 @@ var request = new IssueAccessPassRequest
 
 ## Disposing the Client
 
-The `WusulClient` implements `IDisposable`. Make sure to dispose of it when done:
+The `DoorPassesClient` implements `IDisposable`. Make sure to dispose of it when done:
 
 ```csharp
-using (var client = new WusulClient(accountId, sharedSecret))
+using (var client = new DoorPassesClient(accountId, sharedSecret))
 {
     // Use the client
     var passes = await client.AccessPasses.ListAsync();
@@ -326,7 +326,7 @@ using (var client = new WusulClient(accountId, sharedSecret))
 Or use explicit disposal:
 
 ```csharp
-var client = new WusulClient(accountId, sharedSecret);
+var client = new DoorPassesClient(accountId, sharedSecret);
 try
 {
     // Use the client
@@ -352,8 +352,8 @@ finally
 ## Support
 
 For issues and questions:
-- GitHub Issues: [https://github.com/mohammedzamakhan/wusul/issues](https://github.com/mohammedzamakhan/wusul/issues)
-- Email: support@wusul.io
+- GitHub Issues: [https://github.com/mohammedzamakhan/doorpasses/issues](https://github.com/mohammedzamakhan/doorpasses/issues)
+- Email: support@doorpasses.io
 
 ## License
 

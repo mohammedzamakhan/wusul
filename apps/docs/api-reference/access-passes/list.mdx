@@ -7,7 +7,7 @@ description: 'Retrieve a list of access passes'
 ## Endpoint
 
 ```
-GET https://api.wusul.com/v1/access-passes
+GET https://api.doorpasses.com/v1/access-passes
 ```
 
 ## Authentication
@@ -52,7 +52,7 @@ This endpoint requires [authentication](/authentication) using `X-ACCT-ID` and `
 ## Example Request
 
 ```bash
-curl -X GET "https://api.wusul.com/v1/access-passes?template_id=0xt3mp14t3&state=ACTIVE" \
+curl -X GET "https://api.doorpasses.com/v1/access-passes?template_id=0xt3mp14t3&state=ACTIVE" \
   -H "X-ACCT-ID: your-account-id" \
   -H "X-PAYLOAD-SIG: generated-signature"
 ```

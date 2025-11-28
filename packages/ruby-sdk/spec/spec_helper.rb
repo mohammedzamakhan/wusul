@@ -5,7 +5,7 @@ SimpleCov.start do
   add_filter '/vendor/'
 end
 
-require 'wusul'
+require 'doorpasses'
 require 'webmock/rspec'
 
 RSpec.configure do |config|

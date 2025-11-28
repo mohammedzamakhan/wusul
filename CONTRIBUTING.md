@@ -1,6 +1,6 @@
-# Contributing to Wusul
+# Contributing to DoorPasses
 
-Thank you for your interest in contributing to Wusul! This document provides guidelines and instructions for contributing to the project.
+Thank you for your interest in contributing to DoorPasses! This document provides guidelines and instructions for contributing to the project.
 
 ## Code of Conduct
 
@@ -16,7 +16,7 @@ Thank you for your interest in contributing to Wusul! This document provides gui
 
 ```bash
 git clone <your-fork-url>
-cd wusul
+cd doorpasses
 ```
 
 2. **Install dependencies**
@@ -335,7 +335,7 @@ Before submitting a PR, ensure:
 - **Technical Questions**: Open a discussion
 - **Bug Reports**: Create an issue
 - **Feature Requests**: Create an issue with proposal
-- **Security Issues**: Email security@wusul.com
+- **Security Issues**: Email security@doorpasses.com
 
 ## Recognition
 
@@ -344,4 +344,4 @@ Contributors will be:
 - Mentioned in release notes
 - Credited in documentation
 
-Thank you for contributing to Wusul! 🎉
+Thank you for contributing to DoorPasses! 🎉

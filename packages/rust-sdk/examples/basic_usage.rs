@@ -1,14 +1,14 @@
-use wusul::{Wusul, types::IssueAccessPassParams};
+use doorpasses::{DoorPasses, types::IssueAccessPassParams};
 
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn std::error::Error>> {
-    // Initialize the Wusul client
-    let account_id = std::env::var("WUSUL_ACCOUNT_ID")
-        .expect("WUSUL_ACCOUNT_ID environment variable not set");
-    let shared_secret = std::env::var("WUSUL_SHARED_SECRET")
-        .expect("WUSUL_SHARED_SECRET environment variable not set");
+    // Initialize the DoorPasses client
+    let account_id = std::env::var("DOORPASSES_ACCOUNT_ID")
+        .expect("DOORPASSES_ACCOUNT_ID environment variable not set");
+    let shared_secret = std::env::var("DOORPASSES_SHARED_SECRET")
+        .expect("DOORPASSES_SHARED_SECRET environment variable not set");
 
-    let client = Wusul::new(account_id, shared_secret)?;
+    let client = DoorPasses::new(account_id, shared_secret)?;
 
     // Check API health
     println!("Checking API health...");

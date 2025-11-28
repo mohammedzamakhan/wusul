@@ -1,13 +1,13 @@
-# Wusul PHP SDK
+# DoorPasses PHP SDK
 
-Official PHP SDK for Wusul - Digital Access Control Platform (وصول)
+Official PHP SDK for DoorPasses - Digital Access Control Platform
 
 ## Installation
 
 Install the SDK using Composer:
 
 ```bash
-composer require wusul/wusul-php
+composer require doorpasses/doorpasses-php
 ```
 
 ## Requirements
@@ -23,11 +23,11 @@ composer require wusul/wusul-php
 
 require 'vendor/autoload.php';
 
-use Wusul\Client;
+use DoorPasses\Client;
 
 // Initialize the client
-$accountId = getenv('WUSUL_ACCOUNT_ID');
-$sharedSecret = getenv('WUSUL_SHARED_SECRET');
+$accountId = getenv('DOORPASSES_ACCOUNT_ID');
+$sharedSecret = getenv('DOORPASSES_SHARED_SECRET');
 
 $client = new Client($accountId, $sharedSecret);
 
@@ -50,7 +50,7 @@ You can configure the SDK with custom options:
 
 ```php
 $client = new Client($accountId, $sharedSecret, [
-    'baseUrl' => 'https://api.wusul.io',
+    'baseUrl' => 'https://api.doorpasses.io',
     'timeout' => 60 // seconds
 ]);
 ```
@@ -259,13 +259,13 @@ composer test
 
 ## Support
 
-- Documentation: [https://docs.wusul.io](https://docs.wusul.io)
-- Issues: [https://github.com/mohammedzamakhan/wusul/issues](https://github.com/mohammedzamakhan/wusul/issues)
+- Documentation: [https://docs.doorpasses.io](https://docs.doorpasses.io)
+- Issues: [https://github.com/mohammedzamakhan/doorpasses/issues](https://github.com/mohammedzamakhan/doorpasses/issues)
 
 ## License
 
 MIT License - see LICENSE file for details
 
-## About Wusul
+## About DoorPasses
 
-Wusul (وصول) is a comprehensive digital access control platform that enables seamless integration of NFC-enabled access passes with Apple Wallet and Google Wallet for the MENA region.
+DoorPasses is a comprehensive digital access control platform that enables seamless integration of NFC-enabled access passes with Apple Wallet and Google Wallet for the MENA region.

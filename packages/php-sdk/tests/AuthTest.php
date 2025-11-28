@@ -1,9 +1,9 @@
 <?php
 
-namespace Wusul\Tests;
+namespace DoorPasses\Tests;
 
 use PHPUnit\Framework\TestCase;
-use Wusul\Auth;
+use DoorPasses\Auth;
 
 class AuthTest extends TestCase
 {

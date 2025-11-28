@@ -4,14 +4,14 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
-    <groupId>io.wusul</groupId>
-    <artifactId>wusul-java-sdk</artifactId>
+    <groupId>io.doorpasses</groupId>
+    <artifactId>doorpasses-java-sdk</artifactId>
     <version>1.0.0</version>
     <packaging>jar</packaging>
 
-    <name>Wusul Java SDK</name>
-    <description>Official Java SDK for Wusul - Digital Access Control Platform</description>
-    <url>https://github.com/mohammedzamakhan/wusul</url>
+    <name>DoorPasses Java SDK</name>
+    <description>Official Java SDK for DoorPasses - Digital Access Control Platform</description>
+    <url>https://github.com/mohammedzamakhan/doorpasses</url>
 
     <licenses>
         <license>
@@ -23,17 +23,17 @@
 
     <developers>
         <developer>
-            <name>Wusul Team</name>
-            <email>support@wusul.io</email>
-            <organization>Wusul</organization>
-            <organizationUrl>https://wusul.io</organizationUrl>
+            <name>DoorPasses Team</name>
+            <email>support@doorpasses.io</email>
+            <organization>DoorPasses</organization>
+            <organizationUrl>https://doorpasses.io</organizationUrl>
         </developer>
     </developers>
 
     <scm>
-        <connection>scm:git:git://github.com/mohammedzamakhan/wusul.git</connection>
-        <developerConnection>scm:git:ssh://github.com:mohammedzamakhan/wusul.git</developerConnection>
-        <url>https://github.com/mohammedzamakhan/wusul/tree/main</url>
+        <connection>scm:git:git://github.com/mohammedzamakhan/doorpasses.git</connection>
+        <developerConnection>scm:git:ssh://github.com:mohammedzamakhan/doorpasses.git</developerConnection>
+        <url>https://github.com/mohammedzamakhan/doorpasses/tree/main</url>
     </scm>
 
     <properties>

@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
-import { Wusul } from '../../src/client';
+import { DoorPasses } from '../../src/client';
 import { CardTemplate, EventLogEntry } from '../../src/types';
 import axios from 'axios';
 
@@ -10,7 +10,7 @@ const mockedAxios = vi.mocked(axios, true);
 describe('Console Integration Tests', () => {
   const testAccountId = 'test-account-123';
   const testSharedSecret = 'test-shared-secret-456';
-  let client: Wusul;
+  let client: DoorPasses;
   let mockAxiosInstance: any;
 
   beforeEach(() => {
@@ -29,7 +29,7 @@ describe('Console Integration Tests', () => {
     };
 
     mockedAxios.create.mockReturnValue(mockAxiosInstance);
-    client = new Wusul(testAccountId, testSharedSecret);
+    client = new DoorPasses(testAccountId, testSharedSecret);
   });
 
   describe('Create Card Template', () => {

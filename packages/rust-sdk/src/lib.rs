@@ -1,6 +1,6 @@
-//! # Wusul Rust SDK
+//! # DoorPasses Rust SDK
 //!
-//! Official Rust SDK for the Wusul digital access control platform.
+//! Official Rust SDK for the DoorPasses digital access control platform.
 //!
 //! ## Features
 //!
@@ -16,19 +16,19 @@
 //!
 //! ```toml
 //! [dependencies]
-//! wusul = "1.0"
+//! doorpasses = "1.0"
 //! tokio = { version = "1", features = ["full"] }
 //! ```
 //!
 //! ## Quick Start
 //!
 //! ```no_run
-//! use wusul::{Wusul, types::IssueAccessPassParams};
+//! use doorpasses::{DoorPasses, types::IssueAccessPassParams};
 //!
 //! #[tokio::main]
 //! async fn main() -> Result<(), Box<dyn std::error::Error>> {
 //!     // Initialize the client
-//!     let client = Wusul::new(
+//!     let client = DoorPasses::new(
 //!         "your_account_id".to_string(),
 //!         "your_shared_secret".to_string()
 //!     )?;
@@ -59,18 +59,18 @@
 //! You can customize the client configuration:
 //!
 //! ```no_run
-//! use wusul::{Wusul, WusulConfig};
+//! use doorpasses::{DoorPasses, DoorPassesConfig};
 //! use std::time::Duration;
 //!
 //! # fn example() -> Result<(), Box<dyn std::error::Error>> {
-//! let config = WusulConfig::new(
+//! let config = DoorPassesConfig::new(
 //!     "account_id".to_string(),
 //!     "shared_secret".to_string()
 //! )
-//! .with_base_url("https://api.staging.wusul.io".to_string())
+//! .with_base_url("https://api.staging.doorpasses.io".to_string())
 //! .with_timeout(Duration::from_secs(60));
 //!
-//! let client = Wusul::with_config(config)?;
+//! let client = DoorPasses::with_config(config)?;
 //! # Ok(())
 //! # }
 //! ```
@@ -81,15 +81,15 @@ pub mod http_client;
 pub mod resources;
 pub mod types;
 
-use error::{Result, WusulError};
+use error::{Result, DoorPassesError};
 use http_client::HttpClient;
 use resources::{AccessPasses, Console};
 use std::sync::Arc;
-pub use types::WusulConfig;
+pub use types::DoorPassesConfig;
 
-/// Main client for interacting with the Wusul API
+/// Main client for interacting with the DoorPasses API
 ///
-/// The client provides access to all Wusul API resources through
+/// The client provides access to all DoorPasses API resources through
 /// its field properties:
 ///
 /// - `access_passes` - Manage digital access passes
@@ -98,10 +98,10 @@ pub use types::WusulConfig;
 /// # Example
 ///
 /// ```no_run
-/// use wusul::Wusul;
+/// use doorpasses::DoorPasses;
 ///
 /// # async fn example() -> Result<(), Box<dyn std::error::Error>> {
-/// let client = Wusul::new(
+/// let client = DoorPasses::new(
 ///     "your_account_id".to_string(),
 ///     "your_shared_secret".to_string()
 /// )?;
@@ -112,7 +112,7 @@ pub use types::WusulConfig;
 /// # Ok(())
 /// # }
 /// ```
-pub struct Wusul {
+pub struct DoorPasses {
     http: Arc<HttpClient>,
     /// Resource for managing access passes
     pub access_passes: AccessPasses,
@@ -120,13 +120,13 @@ pub struct Wusul {
     pub console: Console,
 }
 
-impl Wusul {
-    /// Create a new Wusul client with default configuration
+impl DoorPasses {
+    /// Create a new DoorPasses client with default configuration
     ///
     /// # Arguments
     ///
-    /// * `account_id` - Your Wusul account ID
-    /// * `shared_secret` - Your Wusul shared secret for authentication
+    /// * `account_id` - Your DoorPasses account ID
+    /// * `shared_secret` - Your DoorPasses shared secret for authentication
     ///
     /// # Errors
     ///
@@ -137,10 +137,10 @@ impl Wusul {
     /// # Example
     ///
     /// ```no_run
-    /// use wusul::Wusul;
+    /// use doorpasses::DoorPasses;
     ///
     /// # fn example() -> Result<(), Box<dyn std::error::Error>> {
-    /// let client = Wusul::new(
+    /// let client = DoorPasses::new(
     ///     "your_account_id".to_string(),
     ///     "your_shared_secret".to_string()
     /// )?;
@@ -148,11 +148,11 @@ impl Wusul {
     /// # }
     /// ```
     pub fn new(account_id: String, shared_secret: String) -> Result<Self> {
-        let config = WusulConfig::new(account_id, shared_secret);
+        let config = DoorPassesConfig::new(account_id, shared_secret);
         Self::with_config(config)
     }
 
-    /// Create a new Wusul client with custom configuration
+    /// Create a new DoorPasses client with custom configuration
     ///
     /// # Arguments
     ///
@@ -167,31 +167,31 @@ impl Wusul {
     /// # Example
     ///
     /// ```no_run
-    /// use wusul::{Wusul, WusulConfig};
+    /// use doorpasses::{DoorPasses, DoorPassesConfig};
     /// use std::time::Duration;
     ///
     /// # fn example() -> Result<(), Box<dyn std::error::Error>> {
-    /// let config = WusulConfig::new(
+    /// let config = DoorPassesConfig::new(
     ///     "account_id".to_string(),
     ///     "shared_secret".to_string()
     /// )
-    /// .with_base_url("https://api.staging.wusul.io".to_string())
+    /// .with_base_url("https://api.staging.doorpasses.io".to_string())
     /// .with_timeout(Duration::from_secs(60));
     ///
-    /// let client = Wusul::with_config(config)?;
+    /// let client = DoorPasses::with_config(config)?;
     /// # Ok(())
     /// # }
     /// ```
-    pub fn with_config(config: WusulConfig) -> Result<Self> {
+    pub fn with_config(config: DoorPassesConfig) -> Result<Self> {
         // Validate configuration
         if config.account_id.is_empty() {
-            return Err(WusulError::ConfigError(
+            return Err(DoorPassesError::ConfigError(
                 "Account ID is required".to_string(),
             ));
         }
 
         if config.shared_secret.is_empty() {
-            return Err(WusulError::ConfigError(
+            return Err(DoorPassesError::ConfigError(
                 "Shared secret is required".to_string(),
             ));
         }
@@ -215,15 +215,15 @@ impl Wusul {
         })
     }
 
-    /// Check the health status of the Wusul API
+    /// Check the health status of the DoorPasses API
     ///
     /// # Example
     ///
     /// ```no_run
-    /// use wusul::Wusul;
+    /// use doorpasses::DoorPasses;
     ///
     /// # async fn example() -> Result<(), Box<dyn std::error::Error>> {
-    /// let client = Wusul::new(
+    /// let client = DoorPasses::new(
     ///     "account_id".to_string(),
     ///     "shared_secret".to_string()
     /// )?;
@@ -244,16 +244,16 @@ mod tests {
 
     #[test]
     fn test_client_creation() {
-        let client = Wusul::new("test_account".to_string(), "test_secret".to_string());
+        let client = DoorPasses::new("test_account".to_string(), "test_secret".to_string());
         assert!(client.is_ok());
     }
 
     #[test]
     fn test_client_empty_account_id() {
-        let client = Wusul::new("".to_string(), "test_secret".to_string());
+        let client = DoorPasses::new("".to_string(), "test_secret".to_string());
         assert!(client.is_err());
 
-        if let Err(WusulError::ConfigError(msg)) = client {
+        if let Err(DoorPassesError::ConfigError(msg)) = client {
             assert!(msg.contains("Account ID"));
         } else {
             panic!("Expected ConfigError");
@@ -262,10 +262,10 @@ mod tests {
 
     #[test]
     fn test_client_empty_shared_secret() {
-        let client = Wusul::new("test_account".to_string(), "".to_string());
+        let client = DoorPasses::new("test_account".to_string(), "".to_string());
         assert!(client.is_err());
 
-        if let Err(WusulError::ConfigError(msg)) = client {
+        if let Err(DoorPassesError::ConfigError(msg)) = client {
             assert!(msg.contains("Shared secret"));
         } else {
             panic!("Expected ConfigError");
@@ -274,17 +274,17 @@ mod tests {
 
     #[test]
     fn test_client_with_custom_config() {
-        let config = WusulConfig::new("test_account".to_string(), "test_secret".to_string())
-            .with_base_url("https://api.staging.wusul.io".to_string())
+        let config = DoorPassesConfig::new("test_account".to_string(), "test_secret".to_string())
+            .with_base_url("https://api.staging.doorpasses.io".to_string())
             .with_timeout(std::time::Duration::from_secs(60));
 
-        let client = Wusul::with_config(config);
+        let client = DoorPasses::with_config(config);
         assert!(client.is_ok());
     }
 
     #[test]
     fn test_config_builder() {
-        let config = WusulConfig::new("account".to_string(), "secret".to_string())
+        let config = DoorPassesConfig::new("account".to_string(), "secret".to_string())
             .with_base_url("https://custom.api".to_string())
             .with_timeout(std::time::Duration::from_secs(45));
 

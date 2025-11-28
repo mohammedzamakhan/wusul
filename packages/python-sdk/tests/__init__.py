@@ -1,1 +1,1 @@
-"""Tests for Wusul Python SDK."""
+"""Tests for DoorPasses Python SDK."""

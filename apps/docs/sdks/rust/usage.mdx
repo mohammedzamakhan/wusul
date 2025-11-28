@@ -1,18 +1,18 @@
 ---
 title: 'Usage'
-description: 'How to use the Wusul Rust SDK'
+description: 'How to use the DoorPasses Rust SDK'
 ---
 
 ## Client Initialization
 
-The Wusul client is the main entry point for interacting with the API.
+The DoorPasses client is the main entry point for interacting with the API.
 
 ### Basic Initialization
 
 ```rust
-use wusul::Wusul;
+use doorpasses::DoorPasses;
 
-let client = Wusul::new(
+let client = DoorPasses::new(
     "your_account_id".to_string(),
     "your_shared_secret".to_string()
 )?;
@@ -21,17 +21,17 @@ let client = Wusul::new(
 ### With Custom Configuration
 
 ```rust
-use wusul::{Wusul, WusulConfig};
+use doorpasses::{DoorPasses, DoorPassesConfig};
 use std::time::Duration;
 
-let config = WusulConfig::new(
+let config = DoorPassesConfig::new(
     "account_id".to_string(),
     "shared_secret".to_string()
 )
-.with_base_url("https://api.wusul.io".to_string())
+.with_base_url("https://api.doorpasses.io".to_string())
 .with_timeout(Duration::from_secs(30));
 
-let client = Wusul::with_config(config)?;
+let client = DoorPasses::with_config(config)?;
 ```
 
 ## Managing Access Passes
@@ -39,7 +39,7 @@ let client = Wusul::with_config(config)?;
 ### Issue a New Access Pass
 
 ```rust
-use wusul::types::{IssueAccessPassParams, Classification};
+use doorpasses::types::{IssueAccessPassParams, Classification};
 
 let params = IssueAccessPassParams {
     card_template_id: "template_123".to_string(),
@@ -60,7 +60,7 @@ println!("Created pass: {}", access_pass.id);
 ### List Access Passes
 
 ```rust
-use wusul::types::{ListAccessPassesParams, AccessPassState};
+use doorpasses::types::{ListAccessPassesParams, AccessPassState};
 
 // List all passes
 let all_passes = client.access_passes.list(None).await?;
@@ -80,7 +80,7 @@ let filtered_passes = client.access_passes.list(Some(params)).await?;
 ### Update an Access Pass
 
 ```rust
-use wusul::types::UpdateAccessPassParams;
+use doorpasses::types::UpdateAccessPassParams;
 
 let params = UpdateAccessPassParams {
     access_pass_id: "pass_123".to_string(),
@@ -124,7 +124,7 @@ let delete_response = client.access_passes.delete("pass_123").await?;
 ### Create a Template
 
 ```rust
-use wusul::types::{
+use doorpasses::types::{
     CreateCardTemplateParams, Platform, UseCase, Protocol,
     CardTemplateDesign, SupportInfo
 };
@@ -167,7 +167,7 @@ println!("Template: {} ({})", template.name, template.id);
 ### Update a Template
 
 ```rust
-use wusul::types::UpdateCardTemplateParams;
+use doorpasses::types::UpdateCardTemplateParams;
 
 let params = UpdateCardTemplateParams {
     card_template_id: "template_123".to_string(),
@@ -194,7 +194,7 @@ println!("Published: {:?}", response.success);
 ### Read Event Logs
 
 ```rust
-use wusul::types::ReadEventLogParams;
+use doorpasses::types::ReadEventLogParams;
 
 let params = ReadEventLogParams {
     access_pass_id: Some("pass_123".to_string()),
@@ -217,25 +217,25 @@ for event in events {
 The SDK provides comprehensive error types:
 
 ```rust
-use wusul::error::{WusulError, Result};
+use doorpasses::error::{DoorPassesError, Result};
 
 match client.access_passes.issue(params).await {
     Ok(pass) => {
         println!("Success! Created pass: {}", pass.id);
     }
-    Err(WusulError::ApiError { status, message }) => {
+    Err(DoorPassesError::ApiError { status, message }) => {
         eprintln!("API Error {}: {}", status, message);
     }
-    Err(WusulError::AuthError(msg)) => {
+    Err(DoorPassesError::AuthError(msg)) => {
         eprintln!("Authentication failed: {}", msg);
     }
-    Err(WusulError::NotFound(msg)) => {
+    Err(DoorPassesError::NotFound(msg)) => {
         eprintln!("Resource not found: {}", msg);
     }
-    Err(WusulError::RateLimitExceeded) => {
+    Err(DoorPassesError::RateLimitExceeded) => {
         eprintln!("Rate limit exceeded, please retry later");
     }
-    Err(WusulError::Timeout) => {
+    Err(DoorPassesError::Timeout) => {
         eprintln!("Request timeout");
     }
     Err(e) => {
@@ -249,7 +249,7 @@ match client.access_passes.issue(params).await {
 The SDK leverages Rust's type system for safety:
 
 ```rust
-use wusul::types::{Platform, Protocol, UseCase, Classification, AccessPassState};
+use doorpasses::types::{Platform, Protocol, UseCase, Classification, AccessPassState};
 
 // Enums ensure type safety
 let platform = Platform::Apple;  // Can only be Apple or Google
@@ -265,7 +265,7 @@ All API methods are async and should be awaited:
 ```rust
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn std::error::Error>> {
-    let client = Wusul::new(account_id, shared_secret)?;
+    let client = DoorPasses::new(account_id, shared_secret)?;
 
     // All methods return futures that must be awaited
     let pass = client.access_passes.issue(params).await?;
@@ -282,7 +282,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
   <Card title="Examples" icon="code" href="/sdks/rust/examples">
     View complete examples
   </Card>
-  <Card title="API Reference" icon="book" href="https://docs.rs/wusul">
+  <Card title="API Reference" icon="book" href="https://docs.rs/doorpasses">
     View API documentation
   </Card>
 </CardGroup>

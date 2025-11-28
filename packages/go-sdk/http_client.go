@@ -1,4 +1,4 @@
-package wusul
+package doorpasses
 
 import (
 	"bytes"
@@ -10,7 +10,7 @@ import (
 	"time"
 )
 
-// HTTPClient handles authenticated requests to the Wusul API
+// HTTPClient handles authenticated requests to the DoorPasses API
 type HTTPClient struct {
 	client       *http.Client
 	accountID    string
@@ -159,10 +159,10 @@ func (c *HTTPClient) doRequest(req *http.Request, result interface{}) error {
 				errorMsg = errorResp.Message
 			}
 			if errorMsg != "" {
-				return fmt.Errorf("Wusul API Error (%d): %s", resp.StatusCode, errorMsg)
+				return fmt.Errorf("DoorPasses API Error (%d): %s", resp.StatusCode, errorMsg)
 			}
 		}
-		return fmt.Errorf("Wusul API Error (%d): %s", resp.StatusCode, string(body))
+		return fmt.Errorf("DoorPasses API Error (%d): %s", resp.StatusCode, string(body))
 	}
 
 	if result != nil {

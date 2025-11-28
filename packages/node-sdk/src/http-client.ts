@@ -2,7 +2,7 @@ import axios, { AxiosInstance, AxiosResponse } from 'axios';
 import { createAuthHeaders, createGetAuthHeaders } from './auth';
 
 /**
- * HTTP client for making authenticated requests to the Wusul API
+ * HTTP client for making authenticated requests to the DoorPasses API
  */
 export class HttpClient {
   private client: AxiosInstance;
@@ -29,10 +29,10 @@ export class HttpClient {
           // The request was made and the server responded with a status code
           // that falls out of the range of 2xx
           const errorMessage = error.response.data?.error || error.response.data?.message || error.message;
-          throw new Error(`Wusul API Error (${error.response.status}): ${errorMessage}`);
+          throw new Error(`DoorPasses API Error (${error.response.status}): ${errorMessage}`);
         } else if (error.request) {
           // The request was made but no response was received
-          throw new Error('No response received from Wusul API');
+          throw new Error('No response received from DoorPasses API');
         } else {
           // Something happened in setting up the request that triggered an Error
           throw new Error(`Request setup error: ${error.message}`);

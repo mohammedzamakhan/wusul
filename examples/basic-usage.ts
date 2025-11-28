@@ -1,27 +1,27 @@
 /**
- * Basic usage example for the Wusul SDK
+ * Basic usage example for the DoorPasses SDK
  *
  * This example demonstrates how to:
- * 1. Initialize the Wusul client
+ * 1. Initialize the DoorPasses client
  * 2. Issue an access pass
  * 3. List access passes
  * 4. Update an access pass
  * 5. Suspend, resume, and delete access passes
  */
 
-import Wusul from 'wusul';
+import DoorPasses from 'doorpasses';
 import * as dotenv from 'dotenv';
 
 // Load environment variables
 dotenv.config();
 
 async function main() {
-  // Initialize the Wusul client
-  const client = new Wusul(
-    process.env.WUSUL_ACCOUNT_ID!,
-    process.env.WUSUL_SHARED_SECRET!,
+  // Initialize the DoorPasses client
+  const client = new DoorPasses(
+    process.env.DOORPASSES_ACCOUNT_ID!,
+    process.env.DOORPASSES_SHARED_SECRET!,
     {
-      baseUrl: process.env.WUSUL_API_URL || 'https://api.wusul.io',
+      baseUrl: process.env.DOORPASSES_API_URL || 'https://api.doorpasses.io',
       timeout: 30000
     }
   );

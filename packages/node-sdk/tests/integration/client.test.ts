@@ -1,12 +1,12 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
-import { Wusul } from '../../src/client';
+import { DoorPasses } from '../../src/client';
 import axios from 'axios';
 
 // Mock axios
 vi.mock('axios');
 const mockedAxios = vi.mocked(axios, true);
 
-describe('Wusul Client Integration Tests', () => {
+describe('DoorPasses Client Integration Tests', () => {
   const testAccountId = 'test-account-123';
   const testSharedSecret = 'test-shared-secret-456';
 
@@ -24,9 +24,9 @@ describe('Wusul Client Integration Tests', () => {
         },
       } as any);
 
-      const client = new Wusul(testAccountId, testSharedSecret);
+      const client = new DoorPasses(testAccountId, testSharedSecret);
 
-      expect(client).toBeInstanceOf(Wusul);
+      expect(client).toBeInstanceOf(DoorPasses);
       expect(client.accessPasses).toBeDefined();
       expect(client.console).toBeDefined();
     });
@@ -40,32 +40,32 @@ describe('Wusul Client Integration Tests', () => {
         },
       } as any);
 
-      const client = new Wusul(testAccountId, testSharedSecret, {
-        baseUrl: 'https://custom-api.wusul.io',
+      const client = new DoorPasses(testAccountId, testSharedSecret, {
+        baseUrl: 'https://custom-api.doorpasses.io',
         timeout: 60000,
       });
 
-      expect(client).toBeInstanceOf(Wusul);
+      expect(client).toBeInstanceOf(DoorPasses);
     });
 
     it('should throw error when accountId is missing', () => {
       expect(() => {
         // @ts-expect-error Testing invalid input
-        new Wusul('', testSharedSecret);
+        new DoorPasses('', testSharedSecret);
       }).toThrow('accountId and sharedSecret are required');
     });
 
     it('should throw error when sharedSecret is missing', () => {
       expect(() => {
         // @ts-expect-error Testing invalid input
-        new Wusul(testAccountId, '');
+        new DoorPasses(testAccountId, '');
       }).toThrow('accountId and sharedSecret are required');
     });
 
     it('should throw error when both credentials are missing', () => {
       expect(() => {
         // @ts-expect-error Testing invalid input
-        new Wusul('', '');
+        new DoorPasses('', '');
       }).toThrow('accountId and sharedSecret are required');
     });
   });
@@ -80,11 +80,11 @@ describe('Wusul Client Integration Tests', () => {
         },
       } as any);
 
-      new Wusul(testAccountId, testSharedSecret);
+      new DoorPasses(testAccountId, testSharedSecret);
 
       expect(mockedAxios.create).toHaveBeenCalledWith(
         expect.objectContaining({
-          baseURL: 'https://api.wusul.io',
+          baseURL: 'https://api.doorpasses.io',
         })
       );
     });
@@ -98,7 +98,7 @@ describe('Wusul Client Integration Tests', () => {
         },
       } as any);
 
-      new Wusul(testAccountId, testSharedSecret);
+      new DoorPasses(testAccountId, testSharedSecret);
 
       expect(mockedAxios.create).toHaveBeenCalledWith(
         expect.objectContaining({
@@ -110,7 +110,7 @@ describe('Wusul Client Integration Tests', () => {
 
   describe('Custom Configuration', () => {
     it('should override baseUrl when provided', () => {
-      const customBaseUrl = 'https://custom.wusul.io';
+      const customBaseUrl = 'https://custom.doorpasses.io';
       mockedAxios.create.mockReturnValue({
         interceptors: {
           response: {
@@ -119,7 +119,7 @@ describe('Wusul Client Integration Tests', () => {
         },
       } as any);
 
-      new Wusul(testAccountId, testSharedSecret, { baseUrl: customBaseUrl });
+      new DoorPasses(testAccountId, testSharedSecret, { baseUrl: customBaseUrl });
 
       expect(mockedAxios.create).toHaveBeenCalledWith(
         expect.objectContaining({
@@ -138,7 +138,7 @@ describe('Wusul Client Integration Tests', () => {
         },
       } as any);
 
-      new Wusul(testAccountId, testSharedSecret, { timeout: customTimeout });
+      new DoorPasses(testAccountId, testSharedSecret, { timeout: customTimeout });
 
       expect(mockedAxios.create).toHaveBeenCalledWith(
         expect.objectContaining({
@@ -156,13 +156,13 @@ describe('Wusul Client Integration Tests', () => {
         },
       } as any);
 
-      new Wusul(testAccountId, testSharedSecret, {
+      new DoorPasses(testAccountId, testSharedSecret, {
         timeout: 45000,
       });
 
       expect(mockedAxios.create).toHaveBeenCalledWith(
         expect.objectContaining({
-          baseURL: 'https://api.wusul.io', // default
+          baseURL: 'https://api.doorpasses.io', // default
           timeout: 45000, // custom
         })
       );
@@ -171,7 +171,7 @@ describe('Wusul Client Integration Tests', () => {
 
   describe('Resource Initialization', () => {
     it('should initialize accessPasses resource', () => {
-      const client = new Wusul(testAccountId, testSharedSecret);
+      const client = new DoorPasses(testAccountId, testSharedSecret);
 
       expect(client.accessPasses).toBeDefined();
       expect(typeof client.accessPasses.issue).toBe('function');
@@ -184,7 +184,7 @@ describe('Wusul Client Integration Tests', () => {
     });
 
     it('should initialize console resource', () => {
-      const client = new Wusul(testAccountId, testSharedSecret);
+      const client = new DoorPasses(testAccountId, testSharedSecret);
 
       expect(client.console).toBeDefined();
       expect(typeof client.console.createTemplate).toBe('function');
@@ -201,7 +201,7 @@ describe('Wusul Client Integration Tests', () => {
         data: {
           status: 'healthy',
           timestamp: new Date().toISOString(),
-          service: 'wusul-api',
+          service: 'doorpasses-api',
           version: '1.0.0',
         },
       };
@@ -220,7 +220,7 @@ describe('Wusul Client Integration Tests', () => {
 
       mockedAxios.create.mockReturnValue(mockAxiosInstance as any);
 
-      const client = new Wusul(testAccountId, testSharedSecret);
+      const client = new DoorPasses(testAccountId, testSharedSecret);
       const health = await client.health();
 
       expect(mockAxiosInstance.get).toHaveBeenCalledWith(
@@ -251,7 +251,7 @@ describe('Wusul Client Integration Tests', () => {
 
       mockedAxios.create.mockReturnValue(mockAxiosInstance as any);
 
-      const client = new Wusul(testAccountId, testSharedSecret);
+      const client = new DoorPasses(testAccountId, testSharedSecret);
       await client.health();
 
       const callArgs = mockAxiosInstance.get.mock.calls[0];
@@ -267,34 +267,34 @@ describe('Wusul Client Integration Tests', () => {
   describe('Environment Variables Integration', () => {
     it('should work with environment variables pattern', () => {
       // Simulating common pattern from docs
-      const accountId = process.env.WUSUL_ACCOUNT_ID || 'test-account';
-      const sharedSecret = process.env.WUSUL_SHARED_SECRET || 'test-secret';
+      const accountId = process.env.DOORPASSES_ACCOUNT_ID || 'test-account';
+      const sharedSecret = process.env.DOORPASSES_SHARED_SECRET || 'test-secret';
 
-      const client = new Wusul(accountId, sharedSecret);
+      const client = new DoorPasses(accountId, sharedSecret);
 
-      expect(client).toBeInstanceOf(Wusul);
+      expect(client).toBeInstanceOf(DoorPasses);
     });
   });
 
   describe('TypeScript Type Safety', () => {
     it('should enforce correct types for credentials', () => {
       // These should compile without errors
-      const client1 = new Wusul('string-account', 'string-secret');
-      const client2 = new Wusul(testAccountId, testSharedSecret, {});
-      const client3 = new Wusul(testAccountId, testSharedSecret, {
+      const client1 = new DoorPasses('string-account', 'string-secret');
+      const client2 = new DoorPasses(testAccountId, testSharedSecret, {});
+      const client3 = new DoorPasses(testAccountId, testSharedSecret, {
         baseUrl: 'https://test.com',
       });
 
-      expect(client1).toBeInstanceOf(Wusul);
-      expect(client2).toBeInstanceOf(Wusul);
-      expect(client3).toBeInstanceOf(Wusul);
+      expect(client1).toBeInstanceOf(DoorPasses);
+      expect(client2).toBeInstanceOf(DoorPasses);
+      expect(client3).toBeInstanceOf(DoorPasses);
     });
   });
 
   describe('Client Instance Isolation', () => {
     it('should create independent client instances', () => {
-      const client1 = new Wusul('account-1', 'secret-1');
-      const client2 = new Wusul('account-2', 'secret-2');
+      const client1 = new DoorPasses('account-1', 'secret-1');
+      const client2 = new DoorPasses('account-2', 'secret-2');
 
       expect(client1).not.toBe(client2);
       expect(client1.accessPasses).not.toBe(client2.accessPasses);
@@ -310,13 +310,13 @@ describe('Wusul Client Integration Tests', () => {
         },
       } as any);
 
-      const client1 = new Wusul('account-1', 'secret-1', {
-        baseUrl: 'https://api1.wusul.io',
+      const client1 = new DoorPasses('account-1', 'secret-1', {
+        baseUrl: 'https://api1.doorpasses.io',
         timeout: 10000,
       });
 
-      const client2 = new Wusul('account-2', 'secret-2', {
-        baseUrl: 'https://api2.wusul.io',
+      const client2 = new DoorPasses('account-2', 'secret-2', {
+        baseUrl: 'https://api2.doorpasses.io',
         timeout: 20000,
       });
 
@@ -329,24 +329,24 @@ describe('Wusul Client Integration Tests', () => {
     it('should handle null credentials', () => {
       expect(() => {
         // @ts-expect-error Testing invalid input
-        new Wusul(null, testSharedSecret);
+        new DoorPasses(null, testSharedSecret);
       }).toThrow();
 
       expect(() => {
         // @ts-expect-error Testing invalid input
-        new Wusul(testAccountId, null);
+        new DoorPasses(testAccountId, null);
       }).toThrow();
     });
 
     it('should handle undefined credentials', () => {
       expect(() => {
         // @ts-expect-error Testing invalid input
-        new Wusul(undefined, testSharedSecret);
+        new DoorPasses(undefined, testSharedSecret);
       }).toThrow();
 
       expect(() => {
         // @ts-expect-error Testing invalid input
-        new Wusul(testAccountId, undefined);
+        new DoorPasses(testAccountId, undefined);
       }).toThrow();
     });
   });

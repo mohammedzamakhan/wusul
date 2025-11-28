@@ -1,6 +1,6 @@
 {
   "$schema": "https://mintlify.com/schema.json",
-  "name": "Wusul - وصول",
+  "name": "DoorPasses",
   "logo": {
     "dark": "/logo/dark.svg",
     "light": "/logo/light.svg"
@@ -32,12 +32,12 @@
     {
       "name": "GitHub",
       "icon": "github",
-      "url": "https://github.com/mohammedzamakhan/wusul"
+      "url": "https://github.com/mohammedzamakhan/doorpasses"
     },
     {
       "name": "Community",
       "icon": "discord",
-      "url": "https://discord.gg/wusul"
+      "url": "https://discord.gg/doorpasses"
     }
   ],
   "navigation": [
@@ -166,8 +166,8 @@
     }
   ],
   "footerSocials": {
-    "github": "https://github.com/mohammedzamakhan/wusul",
-    "twitter": "https://twitter.com/wusul"
+    "github": "https://github.com/mohammedzamakhan/doorpasses",
+    "twitter": "https://twitter.com/doorpasses"
   },
   "analytics": {
     "ga4": {

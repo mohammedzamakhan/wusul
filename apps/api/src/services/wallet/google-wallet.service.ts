@@ -109,11 +109,11 @@ export class GoogleWalletService {
           ],
         },
       },
-      issuerName: 'Wusul',
+      issuerName: 'DoorPasses',
       localizedIssuerName: {
         defaultValue: {
           language: 'en-US',
-          value: 'Wusul',
+          value: 'DoorPasses',
         },
         translatedValues: [
           {
@@ -294,7 +294,7 @@ export class GoogleWalletService {
     const claims = {
       iss: this.credentials.client_email,
       aud: 'google',
-      origins: [process.env.API_BASE_URL || 'https://api.wusul.com'],
+      origins: [process.env.API_BASE_URL || 'https://api.doorpasses.com'],
       typ: 'savetowallet',
       payload: {
         genericObjects: [

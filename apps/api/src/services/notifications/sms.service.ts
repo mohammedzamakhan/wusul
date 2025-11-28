@@ -179,7 +179,7 @@ export class SMSService {
     if (language === 'ar') {
       return `مرحباً ${data.fullName}،\n\nتم إصدار تصريح الوصول الخاص بك: ${data.accessPassId}\n\nأضف إلى المحفظة: ${data.installUrl}\n\nوصول`;
     } else {
-      return `Hello ${data.fullName},\n\nYour access pass has been issued: ${data.accessPassId}\n\nAdd to wallet: ${data.installUrl}\n\nWusul`;
+      return `Hello ${data.fullName},\n\nYour access pass has been issued: ${data.accessPassId}\n\nAdd to wallet: ${data.installUrl}\n\nDoorPasses`;
     }
   }
 
@@ -190,7 +190,7 @@ export class SMSService {
     if (language === 'ar') {
       return `مرحباً ${data.fullName}،\n\nتم تعليق تصريح الوصول الخاص بك: ${data.accessPassId}\n\nيرجى الاتصال بالإدارة للحصول على مزيد من المعلومات.\n\nوصول`;
     } else {
-      return `Hello ${data.fullName},\n\nYour access pass has been suspended: ${data.accessPassId}\n\nPlease contact administration for more information.\n\nWusul`;
+      return `Hello ${data.fullName},\n\nYour access pass has been suspended: ${data.accessPassId}\n\nPlease contact administration for more information.\n\nDoorPasses`;
     }
   }
 
@@ -201,7 +201,7 @@ export class SMSService {
     if (language === 'ar') {
       return `مرحباً ${data.fullName}،\n\nتم استئناف تصريح الوصول الخاص بك: ${data.accessPassId}\n\nيمكنك الآن استخدام التصريح.\n\nوصول`;
     } else {
-      return `Hello ${data.fullName},\n\nYour access pass has been resumed: ${data.accessPassId}\n\nYou can now use your pass.\n\nWusul`;
+      return `Hello ${data.fullName},\n\nYour access pass has been resumed: ${data.accessPassId}\n\nYou can now use your pass.\n\nDoorPasses`;
     }
   }
 
@@ -212,7 +212,7 @@ export class SMSService {
     if (language === 'ar') {
       return `مرحباً ${data.fullName}،\n\nتصريح الوصول الخاص بك سينتهي في ${data.daysUntilExpiration} أيام.\n\nيرجى الاتصال بالإدارة للتجديد.\n\nوصول`;
     } else {
-      return `Hello ${data.fullName},\n\nYour access pass expires in ${data.daysUntilExpiration} days.\n\nPlease contact administration to renew.\n\nWusul`;
+      return `Hello ${data.fullName},\n\nYour access pass expires in ${data.daysUntilExpiration} days.\n\nPlease contact administration to renew.\n\nDoorPasses`;
     }
   }
 }

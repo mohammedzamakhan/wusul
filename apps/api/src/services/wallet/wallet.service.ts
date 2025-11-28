@@ -32,7 +32,7 @@ export class WalletService {
         const passBuffer = await appleWalletService.generatePass(accessPassId);
 
         // Update access pass with installation URL
-        const installUrl = `${process.env.API_BASE_URL || 'https://api.wusul.com'}/v1/wallet/passes/${accessPass.exId}.pkpass`;
+        const installUrl = `${process.env.API_BASE_URL || 'https://api.doorpasses.com'}/v1/wallet/passes/${accessPass.exId}.pkpass`;
         await prisma.accessPass.update({
           where: { id: accessPassId },
           data: { installUrl },

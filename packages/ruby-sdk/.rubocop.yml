@@ -24,7 +24,7 @@ Metrics/AbcSize:
 Metrics/BlockLength:
   Exclude:
     - 'spec/**/*'
-    - 'wusul.gemspec'
+    - 'doorpasses.gemspec'
 
 Layout/LineLength:
   Max: 120

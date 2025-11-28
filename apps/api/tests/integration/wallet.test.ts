@@ -155,7 +155,7 @@ describe('Wallet API Integration Tests', () => {
 
   describe('Apple Wallet Device Registration Endpoints', () => {
     const deviceLibraryIdentifier = 'test-device-123';
-    const passTypeIdentifier = 'pass.com.wusul.test';
+    const passTypeIdentifier = 'pass.com.doorpasses.test';
     const serialNumber = 'test-serial-123';
     const authToken = 'test-auth-token';
 

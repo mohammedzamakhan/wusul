@@ -1,6 +1,6 @@
 ---
 title: 'Best Practices'
-description: 'Guidelines for building robust integrations with Wusul API'
+description: 'Guidelines for building robust integrations with DoorPasses API'
 ---
 
 ## Security
@@ -25,13 +25,13 @@ description: 'Guidelines for building robust integrations with Wusul API'
 
 ```javascript
 // Good
-const client = new WusulClient({
-  accountId: process.env.WUSUL_ACCOUNT_ID,
-  sharedSecret: process.env.WUSUL_SHARED_SECRET
+const client = new DoorPassesClient({
+  accountId: process.env.DOORPASSES_ACCOUNT_ID,
+  sharedSecret: process.env.DOORPASSES_SHARED_SECRET
 });
 
 // Bad - Never do this!
-const client = new WusulClient({
+const client = new DoorPassesClient({
   accountId: 'acct_123456',
   sharedSecret: 'secret_key_here'  // NEVER hardcode!
 });
@@ -41,10 +41,10 @@ const client = new WusulClient({
 
 Always use HTTPS in production:
 ```javascript
-const client = new WusulClient({
-  accountId: process.env.WUSUL_ACCOUNT_ID,
-  sharedSecret: process.env.WUSUL_SHARED_SECRET,
-  baseUrl: 'https://api.wusul.com' // Always HTTPS
+const client = new DoorPassesClient({
+  accountId: process.env.DOORPASSES_ACCOUNT_ID,
+  sharedSecret: process.env.DOORPASSES_SHARED_SECRET,
+  baseUrl: 'https://api.doorpasses.com' // Always HTTPS
 });
 ```
 
@@ -53,9 +53,9 @@ const client = new WusulClient({
 Always verify webhook authenticity:
 
 ```javascript
-app.post('/webhooks/wusul', (req, res) => {
+app.post('/webhooks/doorpasses', (req, res) => {
   const authHeader = req.headers.authorization;
-  const expectedToken = process.env.WUSUL_WEBHOOK_SECRET;
+  const expectedToken = process.env.DOORPASSES_WEBHOOK_SECRET;
 
   if (authHeader !== `Bearer ${expectedToken}`) {
     return res.status(401).json({ error: 'Unauthorized' });
@@ -261,7 +261,7 @@ async function issueAndTrackPass(employeeData) {
   await db.employees.update({
     where: { id: employeeData.id },
     data: {
-      wusul_pass_id: accessPass.data.id,
+      doorpasses_pass_id: accessPass.data.id,
       pass_issued_at: new Date(),
       pass_install_url: accessPass.data.install_url
     }
@@ -298,7 +298,7 @@ const accessPass = await client.accessPasses.create({
 Return 200 OK immediately, then process asynchronously:
 
 ```javascript
-app.post('/webhooks/wusul', async (req, res) => {
+app.post('/webhooks/doorpasses', async (req, res) => {
   // Verify authentication
   if (!verifyWebhook(req)) {
     return res.status(401).json({ error: 'Unauthorized' });
@@ -344,7 +344,7 @@ async function processWebhook(event) {
 Keep audit trail of all webhooks:
 
 ```javascript
-app.post('/webhooks/wusul', async (req, res) => {
+app.post('/webhooks/doorpasses', async (req, res) => {
   const event = req.body;
 
   // Log webhook
@@ -384,16 +384,16 @@ Always test in sandbox before production:
 ```javascript
 const environment = process.env.NODE_ENV || 'development';
 
-const client = new WusulClient({
+const client = new DoorPassesClient({
   accountId: environment === 'production'
-    ? process.env.WUSUL_PROD_ACCOUNT_ID
-    : process.env.WUSUL_SANDBOX_ACCOUNT_ID,
+    ? process.env.DOORPASSES_PROD_ACCOUNT_ID
+    : process.env.DOORPASSES_SANDBOX_ACCOUNT_ID,
   sharedSecret: environment === 'production'
-    ? process.env.WUSUL_PROD_SECRET
-    : process.env.WUSUL_SANDBOX_SECRET,
+    ? process.env.DOORPASSES_PROD_SECRET
+    : process.env.DOORPASSES_SANDBOX_SECRET,
   baseUrl: environment === 'production'
-    ? 'https://api.wusul.com'
-    : 'https://sandbox.wusul.com'
+    ? 'https://api.doorpasses.com'
+    : 'https://sandbox.doorpasses.com'
 });
 ```
 
@@ -402,7 +402,7 @@ const client = new WusulClient({
 Test your integration thoroughly:
 
 ```javascript
-describe('Wusul Integration', () => {
+describe('DoorPasses Integration', () => {
   it('should create an access pass', async () => {
     const data = {
       card_template_id: TEST_TEMPLATE_ID,
@@ -439,8 +439,8 @@ describe('Wusul Integration', () => {
 Don't hit the actual API in unit tests:
 
 ```javascript
-// __mocks__/@wusul/node-sdk.js
-export const WusulClient = jest.fn().mockImplementation(() => ({
+// __mocks__/@doorpasses/node-sdk.js
+export const DoorPassesClient = jest.fn().mockImplementation(() => ({
   accessPasses: {
     create: jest.fn().mockResolvedValue({
       success: true,
@@ -470,7 +470,7 @@ const logger = winston.createLogger({
   level: 'info',
   format: winston.format.json(),
   transports: [
-    new winston.transports.File({ filename: 'wusul.log' })
+    new winston.transports.File({ filename: 'doorpasses.log' })
   ]
 });
 
@@ -564,7 +564,7 @@ Maintain internal documentation:
  * @param {string} employee.employee_id - Internal employee ID
  * @returns {Promise<Object>} Created access pass data
  * @throws {ValidationError} If employee data is invalid
- * @throws {WusulError} If API request fails
+ * @throws {DoorPassesError} If API request fails
  *
  * @example
  * const pass = await issueAccessPass({

@@ -1,25 +1,25 @@
-# Wusul Node.js SDK
+# DoorPasses Node.js SDK
 
-Official Node.js SDK for [Wusul](https://wusul.io) - Digital Access Control Platform for the MENA region.
+Official Node.js SDK for [DoorPasses](https://doorpasses.io) - Digital Access Control Platform for the MENA region.
 
-[![npm version](https://img.shields.io/npm/v/wusul.svg)](https://www.npmjs.com/package/wusul)
+[![npm version](https://img.shields.io/npm/v/doorpasses.svg)](https://www.npmjs.com/package/doorpasses)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
 ## Installation
 
 ```bash
-npm install wusul
+npm install doorpasses
 ```
 
 ## Quick Start
 
 ```typescript
-import Wusul from 'wusul';
+import DoorPasses from 'doorpasses';
 
-const accountId = process.env.WUSUL_ACCOUNT_ID;
-const sharedSecret = process.env.WUSUL_SHARED_SECRET;
+const accountId = process.env.DOORPASSES_ACCOUNT_ID;
+const sharedSecret = process.env.DOORPASSES_SHARED_SECRET;
 
-const client = new Wusul(accountId, sharedSecret);
+const client = new DoorPasses(accountId, sharedSecret);
 
 // Issue an access pass
 const accessPass = await client.accessPasses.issue({
@@ -37,26 +37,26 @@ console.log(`Access pass created: ${accessPass.url}`);
 
 ## Authentication
 
-Wusul uses a dual authentication mechanism:
+DoorPasses uses a dual authentication mechanism:
 
 1. **X-ACCT-ID header**: Your static account ID
 2. **X-PAYLOAD-SIG header**: A SHA256 signature of your payload using your shared secret
 
-You can find both keys in your Wusul console on the API keys page. The SDK handles authentication automatically.
+You can find both keys in your DoorPasses console on the API keys page. The SDK handles authentication automatically.
 
 ## Usage
 
 ### Initialize the Client
 
 ```typescript
-import Wusul from 'wusul';
+import DoorPasses from 'doorpasses';
 
 // Basic initialization
-const client = new Wusul(accountId, sharedSecret);
+const client = new DoorPasses(accountId, sharedSecret);
 
 // With custom configuration
-const client = new Wusul(accountId, sharedSecret, {
-  baseUrl: 'https://api.wusul.io',
+const client = new DoorPasses(accountId, sharedSecret, {
+  baseUrl: 'https://api.doorpasses.io',
   timeout: 60000 // 60 seconds
 });
 ```
@@ -264,11 +264,11 @@ try {
 The SDK is written in TypeScript and includes full type definitions:
 
 ```typescript
-import Wusul, {
+import DoorPasses, {
   AccessPass,
   IssueAccessPassParams,
   AccessPassState
-} from 'wusul';
+} from 'doorpasses';
 
 const params: IssueAccessPassParams = {
   cardTemplateId: "template_123",
@@ -287,21 +287,21 @@ It's recommended to store your credentials in environment variables:
 
 ```bash
 # .env
-WUSUL_ACCOUNT_ID=your_account_id
-WUSUL_SHARED_SECRET=your_shared_secret
+DOORPASSES_ACCOUNT_ID=your_account_id
+DOORPASSES_SHARED_SECRET=your_shared_secret
 ```
 
 Then use them in your code:
 
 ```typescript
-import Wusul from 'wusul';
+import DoorPasses from 'doorpasses';
 import * as dotenv from 'dotenv';
 
 dotenv.config();
 
-const client = new Wusul(
-  process.env.WUSUL_ACCOUNT_ID!,
-  process.env.WUSUL_SHARED_SECRET!
+const client = new DoorPasses(
+  process.env.DOORPASSES_ACCOUNT_ID!,
+  process.env.DOORPASSES_SHARED_SECRET!
 );
 ```
 
@@ -311,13 +311,13 @@ Check out the [examples directory](../../examples) for complete working examples
 
 ## API Reference
 
-For detailed API documentation, visit [https://docs.wusul.io](https://docs.wusul.io)
+For detailed API documentation, visit [https://docs.doorpasses.io](https://docs.doorpasses.io)
 
 ## Support
 
-- Documentation: [https://docs.wusul.io](https://docs.wusul.io)
-- GitHub Issues: [https://github.com/mohammedzamakhan/wusul/issues](https://github.com/mohammedzamakhan/wusul/issues)
-- Email: support@wusul.io
+- Documentation: [https://docs.doorpasses.io](https://docs.doorpasses.io)
+- GitHub Issues: [https://github.com/mohammedzamakhan/doorpasses/issues](https://github.com/mohammedzamakhan/doorpasses/issues)
+- Email: support@doorpasses.io
 
 ## License
 

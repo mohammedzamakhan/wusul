@@ -1,8 +1,8 @@
 <?php
 
-namespace Wusul\Resources;
+namespace DoorPasses\Resources;
 
-use Wusul\HttpClient;
+use DoorPasses\HttpClient;
 
 /**
  * Console resource for managing card templates (Enterprise only)

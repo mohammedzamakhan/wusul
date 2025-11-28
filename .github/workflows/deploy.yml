@@ -46,12 +46,12 @@ jobs:
         # - name: Build Docker image
         #   run: |
         #     cd apps/api
-        #     docker build -t wusul-api:${{ github.sha }} .
+        #     docker build -t doorpasses-api:${{ github.sha }} .
         #
         # - name: Push to registry
         #   run: |
-        #     docker tag wusul-api:${{ github.sha }} your-registry/wusul-api:latest
-        #     docker push your-registry/wusul-api:latest
+        #     docker tag doorpasses-api:${{ github.sha }} your-registry/doorpasses-api:latest
+        #     docker push your-registry/doorpasses-api:latest
         #
         # - name: Deploy to production
         #   run: |

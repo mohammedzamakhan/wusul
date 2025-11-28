@@ -1,12 +1,12 @@
-// Package wusul provides a Go SDK for the Wusul API
-package wusul
+// Package doorpasses provides a Go SDK for the DoorPasses API
+package doorpasses
 
 import (
 	"fmt"
 	"time"
 )
 
-// Client is the main Wusul SDK client
+// Client is the main DoorPasses SDK client
 type Client struct {
 	http *HTTPClient
 
@@ -17,17 +17,17 @@ type Client struct {
 	Console *Console
 }
 
-// NewClient creates a new Wusul client instance
+// NewClient creates a new DoorPasses client instance
 //
 // Example:
 //
-//	accountID := os.Getenv("WUSUL_ACCOUNT_ID")
-//	sharedSecret := os.Getenv("WUSUL_SHARED_SECRET")
+//	accountID := os.Getenv("DOORPASSES_ACCOUNT_ID")
+//	sharedSecret := os.Getenv("DOORPASSES_SHARED_SECRET")
 //
-//	client := wusul.NewClient(accountID, sharedSecret, nil)
+//	client := doorpasses.NewClient(accountID, sharedSecret, nil)
 //
 //	// Issue an access pass
-//	accessPass, err := client.AccessPasses.Issue(wusul.IssueAccessPassParams{
+//	accessPass, err := client.AccessPasses.Issue(doorpasses.IssueAccessPassParams{
 //	    CardTemplateID:  "template_123",
 //	    FullName:        "John Doe",
 //	    Email:           "john@example.com",
@@ -40,7 +40,7 @@ func NewClient(accountID, sharedSecret string, config *Config) (*Client, error) 
 		return nil, fmt.Errorf("accountId and sharedSecret are required")
 	}
 
-	baseURL := "https://api.wusul.io"
+	baseURL := "https://api.doorpasses.io"
 	timeout := 30 * time.Second
 
 	if config != nil {

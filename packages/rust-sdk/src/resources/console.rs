@@ -28,10 +28,10 @@ impl Console {
     /// # Example
     ///
     /// ```no_run
-    /// use wusul::{Wusul, types::{CreateCardTemplateParams, Platform, UseCase, Protocol, CardTemplateDesign}};
+    /// use doorpasses::{DoorPasses, types::{CreateCardTemplateParams, Platform, UseCase, Protocol, CardTemplateDesign}};
     ///
     /// # async fn example() -> Result<(), Box<dyn std::error::Error>> {
-    /// let client = Wusul::new("account_id".to_string(), "shared_secret".to_string())?;
+    /// let client = DoorPasses::new("account_id".to_string(), "shared_secret".to_string())?;
     ///
     /// let design = CardTemplateDesign {
     ///     background_color: Some("#000000".to_string()),
@@ -71,10 +71,10 @@ impl Console {
     /// # Example
     ///
     /// ```no_run
-    /// use wusul::Wusul;
+    /// use doorpasses::DoorPasses;
     ///
     /// # async fn example() -> Result<(), Box<dyn std::error::Error>> {
-    /// let client = Wusul::new("account_id".to_string(), "shared_secret".to_string())?;
+    /// let client = DoorPasses::new("account_id".to_string(), "shared_secret".to_string())?;
     ///
     /// let template = client.console.read_template("template_123").await?;
     /// println!("Template name: {}", template.name);
@@ -96,10 +96,10 @@ impl Console {
     /// # Example
     ///
     /// ```no_run
-    /// use wusul::{Wusul, types::{UpdateCardTemplateParams, CardTemplateDesign}};
+    /// use doorpasses::{DoorPasses, types::{UpdateCardTemplateParams, CardTemplateDesign}};
     ///
     /// # async fn example() -> Result<(), Box<dyn std::error::Error>> {
-    /// let client = Wusul::new("account_id".to_string(), "shared_secret".to_string())?;
+    /// let client = DoorPasses::new("account_id".to_string(), "shared_secret".to_string())?;
     ///
     /// let design = CardTemplateDesign {
     ///     background_color: Some("#FF0000".to_string()),
@@ -139,10 +139,10 @@ impl Console {
     /// # Example
     ///
     /// ```no_run
-    /// use wusul::Wusul;
+    /// use doorpasses::DoorPasses;
     ///
     /// # async fn example() -> Result<(), Box<dyn std::error::Error>> {
-    /// let client = Wusul::new("account_id".to_string(), "shared_secret".to_string())?;
+    /// let client = DoorPasses::new("account_id".to_string(), "shared_secret".to_string())?;
     ///
     /// let response = client.console.publish_template("template_123").await?;
     /// println!("Publish result: {:?}", response.message);
@@ -167,10 +167,10 @@ impl Console {
     /// # Example
     ///
     /// ```no_run
-    /// use wusul::{Wusul, types::ReadEventLogParams};
+    /// use doorpasses::{DoorPasses, types::ReadEventLogParams};
     ///
     /// # async fn example() -> Result<(), Box<dyn std::error::Error>> {
-    /// let client = Wusul::new("account_id".to_string(), "shared_secret".to_string())?;
+    /// let client = DoorPasses::new("account_id".to_string(), "shared_secret".to_string())?;
     ///
     /// let params = ReadEventLogParams {
     ///     access_pass_id: Some("pass_123".to_string()),

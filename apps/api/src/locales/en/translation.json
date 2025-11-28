@@ -17,7 +17,7 @@
     "invalid_account": "Invalid account ID",
     "invalid_signature": "Invalid payload signature",
     "account_inactive": "Account is inactive",
-    "welcome": "Welcome to Wusul API"
+    "welcome": "Welcome to DoorPasses API"
   },
   "access_pass": {
     "issued": "Access pass issued successfully",

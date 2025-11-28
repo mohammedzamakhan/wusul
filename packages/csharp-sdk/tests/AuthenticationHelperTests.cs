@@ -1,9 +1,9 @@
 using System;
 using Xunit;
 using FluentAssertions;
-using Wusul.Auth;
+using DoorPasses.Auth;
 
-namespace Wusul.Tests
+namespace DoorPasses.Tests
 {
     public class AuthenticationHelperTests
     {
