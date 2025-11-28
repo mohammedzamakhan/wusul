@@ -13,7 +13,7 @@ router.get('/health', (_req, res) => {
     success: true,
     data: {
       status: 'healthy',
-      service: 'Wusul API',
+      service: 'DoorPasses API',
       version: '1.0.0',
       region: 'MENA',
       timestamp: new Date().toISOString(),
@@ -35,7 +35,7 @@ router.get('/', (_req, res) => {
   res.json({
     success: true,
     data: {
-      message: 'Welcome to Wusul API - Digital Access Control for MENA Region',
+      message: 'Welcome to DoorPasses API - Digital Access Control for MENA Region',
       message_ar: 'مرحباً بك في واجهة برمجة التطبيقات وصول - التحكم في الوصول الرقمي لمنطقة الشرق الأوسط وشمال إفريقيا',
       version: '1.0.0',
       documentation: '/docs',

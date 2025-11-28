@@ -87,7 +87,7 @@ class WebhookService {
         method: 'POST',
         headers: {
           'Content-Type': 'application/cloudevents+json',
-          'User-Agent': 'Wusul-Webhooks/1.0',
+          'User-Agent': 'DoorPasses-Webhooks/1.0',
           Authorization: `Bearer ${secret}`,
         },
         body: JSON.stringify(cloudEvent),

@@ -1,6 +1,6 @@
 # GitHub Actions Workflows
 
-This directory contains the CI/CD workflows for the Wusul monorepo.
+This directory contains the CI/CD workflows for the DoorPasses monorepo.
 
 ## Workflows
 
@@ -28,7 +28,7 @@ Runs comprehensive checks on the codebase:
 - GitHub releases
 - Manual workflow dispatch
 
-Publishes the `wusul` package to NPM:
+Publishes the `doorpasses` package to NPM:
 
 1. Builds the SDK
 2. Runs tests
@@ -147,7 +147,7 @@ npx nx affected --target=test --base=origin/main
 
 Check workflow status:
 - On pull requests: Status checks appear at the bottom
-- On the Actions tab: https://github.com/mohammedzamakhan/wusul/actions
+- On the Actions tab: https://github.com/mohammedzamakhan/doorpasses/actions
 
 ## Troubleshooting
 

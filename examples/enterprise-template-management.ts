@@ -1,5 +1,5 @@
 /**
- * Enterprise template management example for the Wusul SDK
+ * Enterprise template management example for the DoorPasses SDK
  *
  * This example demonstrates enterprise-only features:
  * 1. Create a card template
@@ -11,17 +11,17 @@
  * Note: These features require an Enterprise tier account
  */
 
-import Wusul from 'wusul';
+import DoorPasses from 'doorpasses';
 import * as dotenv from 'dotenv';
 
 // Load environment variables
 dotenv.config();
 
 async function main() {
-  // Initialize the Wusul client
-  const client = new Wusul(
-    process.env.WUSUL_ACCOUNT_ID!,
-    process.env.WUSUL_SHARED_SECRET!
+  // Initialize the DoorPasses client
+  const client = new DoorPasses(
+    process.env.DOORPASSES_ACCOUNT_ID!,
+    process.env.DOORPASSES_SHARED_SECRET!
   );
 
   try {

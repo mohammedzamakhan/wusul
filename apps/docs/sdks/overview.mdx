@@ -1,11 +1,11 @@
 ---
 title: 'SDK Overview'
-description: 'Official SDKs for integrating with Wusul API'
+description: 'Official SDKs for integrating with DoorPasses API'
 ---
 
 ## Available SDKs
 
-Wusul provides official SDKs for multiple programming languages, making it easy to integrate digital access control into your applications.
+DoorPasses provides official SDKs for multiple programming languages, making it easy to integrate digital access control into your applications.
 
 <CardGroup cols={2}>
   <Card
@@ -110,45 +110,45 @@ Initialize the client with your credentials:
 <Tabs>
   <Tab title="Node.js">
     ```javascript
-    const { WusulClient } = require('@wusul/node-sdk');
+    const { DoorPassesClient } = require('@doorpasses/node-sdk');
 
-    const client = new WusulClient({
+    const client = new DoorPassesClient({
       accountId: 'your-account-id',
       sharedSecret: 'your-shared-secret',
-      baseUrl: 'https://api.wusul.com' // Optional
+      baseUrl: 'https://api.doorpasses.com' // Optional
     });
     ```
   </Tab>
   <Tab title="Python">
     ```python
-    from wusul import WusulClient
+    from doorpasses import DoorPassesClient
 
-    client = WusulClient(
+    client = DoorPassesClient(
         account_id='your-account-id',
         shared_secret='your-shared-secret',
-        base_url='https://api.wusul.com'  # Optional
+        base_url='https://api.doorpasses.com'  # Optional
     )
     ```
   </Tab>
   <Tab title="PHP">
     ```php
-    use Wusul\WusulClient;
+    use DoorPasses\DoorPassesClient;
 
-    $client = new WusulClient([
+    $client = new DoorPassesClient([
         'accountId' => 'your-account-id',
         'sharedSecret' => 'your-shared-secret',
-        'baseUrl' => 'https://api.wusul.com'  // Optional
+        'baseUrl' => 'https://api.doorpasses.com'  // Optional
     ]);
     ```
   </Tab>
   <Tab title="Go">
     ```go
-    import "github.com/wusul/go-sdk"
+    import "github.com/doorpasses/go-sdk"
 
-    client := wusul.NewClient(
+    client := doorpasses.NewClient(
         "your-account-id",
         "your-shared-secret",
-        wusul.WithBaseURL("https://api.wusul.com"),
+        doorpasses.WithBaseURL("https://api.doorpasses.com"),
     )
     ```
   </Tab>
@@ -216,7 +216,7 @@ All SDKs provide structured error handling:
         print(f"Validation failed: {e.details}")
     except UnauthorizedError:
         print("Authentication failed")
-    except WusulError as e:
+    except DoorPassesError as e:
         print(f"Error: {e.message}")
     ```
   </Tab>
@@ -227,16 +227,16 @@ All SDKs provide structured error handling:
 For security, we recommend storing credentials in environment variables:
 
 ```bash
-export WUSUL_ACCOUNT_ID="your-account-id"
-export WUSUL_SHARED_SECRET="your-shared-secret"
+export DOORPASSES_ACCOUNT_ID="your-account-id"
+export DOORPASSES_SHARED_SECRET="your-shared-secret"
 ```
 
 Then use them in your code:
 
 ```javascript
-const client = new WusulClient({
-  accountId: process.env.WUSUL_ACCOUNT_ID,
-  sharedSecret: process.env.WUSUL_SHARED_SECRET
+const client = new DoorPassesClient({
+  accountId: process.env.DOORPASSES_ACCOUNT_ID,
+  sharedSecret: process.env.DOORPASSES_SHARED_SECRET
 });
 ```
 
@@ -250,7 +250,7 @@ const client = new WusulClient({
     Report bugs and request features
   </Card>
   <Card title="Support Email" icon="envelope">
-    Contact support@wusul.com
+    Contact support@doorpasses.com
   </Card>
   <Card title="Community Discord" icon="discord">
     Join our developer community
@@ -261,12 +261,12 @@ const client = new WusulClient({
 
 All our SDKs are open source and welcome contributions:
 
-- **Node.js**: [github.com/wusul/node-sdk](https://github.com/wusul/node-sdk)
-- **Python**: [github.com/wusul/python-sdk](https://github.com/wusul/python-sdk)
-- **PHP**: [github.com/wusul/php-sdk](https://github.com/wusul/php-sdk)
-- **Ruby**: [github.com/wusul/ruby-sdk](https://github.com/wusul/ruby-sdk)
-- **Java**: [github.com/wusul/java-sdk](https://github.com/wusul/java-sdk)
-- **Go**: [github.com/wusul/go-sdk](https://github.com/wusul/go-sdk)
-- **C#**: [github.com/wusul/csharp-sdk](https://github.com/wusul/csharp-sdk)
+- **Node.js**: [github.com/doorpasses/node-sdk](https://github.com/doorpasses/node-sdk)
+- **Python**: [github.com/doorpasses/python-sdk](https://github.com/doorpasses/python-sdk)
+- **PHP**: [github.com/doorpasses/php-sdk](https://github.com/doorpasses/php-sdk)
+- **Ruby**: [github.com/doorpasses/ruby-sdk](https://github.com/doorpasses/ruby-sdk)
+- **Java**: [github.com/doorpasses/java-sdk](https://github.com/doorpasses/java-sdk)
+- **Go**: [github.com/doorpasses/go-sdk](https://github.com/doorpasses/go-sdk)
+- **C#**: [github.com/doorpasses/csharp-sdk](https://github.com/doorpasses/csharp-sdk)
 
-See our [Contributing Guide](https://github.com/wusul/.github/blob/main/CONTRIBUTING.md) for details.
+See our [Contributing Guide](https://github.com/doorpasses/.github/blob/main/CONTRIBUTING.md) for details.

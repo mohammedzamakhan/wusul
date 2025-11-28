@@ -77,7 +77,7 @@ export class EmailService {
       const html = this.generateAccessPassIssuedTemplate(data, language);
 
       const mailOptions = {
-        from: process.env.SMTP_FROM || 'noreply@wusul.com',
+        from: process.env.SMTP_FROM || 'noreply@doorpasses.com',
         to: email,
         subject: subject,
         html: html,
@@ -119,7 +119,7 @@ export class EmailService {
       const html = this.generateAccessPassSuspendedTemplate(data, language);
 
       const mailOptions = {
-        from: process.env.SMTP_FROM || 'noreply@wusul.com',
+        from: process.env.SMTP_FROM || 'noreply@doorpasses.com',
         to: email,
         subject: subject,
         html: html,
@@ -160,7 +160,7 @@ export class EmailService {
       const html = this.generateAccessPassResumedTemplate(data, language);
 
       const mailOptions = {
-        from: process.env.SMTP_FROM || 'noreply@wusul.com',
+        from: process.env.SMTP_FROM || 'noreply@doorpasses.com',
         to: email,
         subject: subject,
         html: html,
@@ -203,7 +203,7 @@ export class EmailService {
       const html = this.generateAccessPassExpiringSoonTemplate(data, language);
 
       const mailOptions = {
-        from: process.env.SMTP_FROM || 'noreply@wusul.com',
+        from: process.env.SMTP_FROM || 'noreply@doorpasses.com',
         to: email,
         subject: subject,
         html: html,
@@ -240,7 +240,7 @@ export class EmailService {
         <body>
           <div class="container">
             <div class="header">
-              <h1>وصول - Wusul</h1>
+              <h1>وصول - DoorPasses</h1>
             </div>
             <div class="content">
               <h2>مرحباً ${data.fullName}،</h2>
@@ -253,7 +253,7 @@ export class EmailService {
               <p>إذا كان لديك أي أسئلة، يرجى الاتصال بفريق الدعم لدينا.</p>
             </div>
             <div class="footer">
-              <p>© 2025 Wusul. جميع الحقوق محفوظة.</p>
+              <p>© 2025 DoorPasses. جميع الحقوق محفوظة.</p>
               <p>هذا بريد إلكتروني تلقائي، يرجى عدم الرد عليه.</p>
             </div>
           </div>
@@ -278,7 +278,7 @@ export class EmailService {
         <body>
           <div class="container">
             <div class="header">
-              <h1>Wusul - وصول</h1>
+              <h1>DoorPasses - وصول</h1>
             </div>
             <div class="content">
               <h2>Hello ${data.fullName},</h2>
@@ -291,7 +291,7 @@ export class EmailService {
               <p>If you have any questions, please contact our support team.</p>
             </div>
             <div class="footer">
-              <p>© 2025 Wusul. All rights reserved.</p>
+              <p>© 2025 DoorPasses. All rights reserved.</p>
               <p>This is an automated email, please do not reply.</p>
             </div>
           </div>
@@ -322,7 +322,7 @@ export class EmailService {
         <body>
           <div class="container">
             <div class="header">
-              <h1>وصول - Wusul</h1>
+              <h1>وصول - DoorPasses</h1>
             </div>
             <div class="content">
               <h2>مرحباً ${data.fullName}،</h2>
@@ -333,7 +333,7 @@ export class EmailService {
               <p>للمزيد من المعلومات، يرجى الاتصال بفريق الدعم.</p>
             </div>
             <div class="footer">
-              <p>© 2025 Wusul. جميع الحقوق محفوظة.</p>
+              <p>© 2025 DoorPasses. جميع الحقوق محفوظة.</p>
             </div>
           </div>
         </body>
@@ -356,7 +356,7 @@ export class EmailService {
         <body>
           <div class="container">
             <div class="header">
-              <h1>Wusul - وصول</h1>
+              <h1>DoorPasses - وصول</h1>
             </div>
             <div class="content">
               <h2>Hello ${data.fullName},</h2>
@@ -367,7 +367,7 @@ export class EmailService {
               <p>For more information, please contact our support team.</p>
             </div>
             <div class="footer">
-              <p>© 2025 Wusul. All rights reserved.</p>
+              <p>© 2025 DoorPasses. All rights reserved.</p>
             </div>
           </div>
         </body>
@@ -397,7 +397,7 @@ export class EmailService {
         <body>
           <div class="container">
             <div class="header">
-              <h1>وصول - Wusul</h1>
+              <h1>وصول - DoorPasses</h1>
             </div>
             <div class="content">
               <h2>مرحباً ${data.fullName}،</h2>
@@ -406,7 +406,7 @@ export class EmailService {
               <p>يمكنك الآن استخدام التصريح مرة أخرى.</p>
             </div>
             <div class="footer">
-              <p>© 2025 Wusul. جميع الحقوق محفوظة.</p>
+              <p>© 2025 DoorPasses. جميع الحقوق محفوظة.</p>
             </div>
           </div>
         </body>
@@ -429,7 +429,7 @@ export class EmailService {
         <body>
           <div class="container">
             <div class="header">
-              <h1>Wusul - وصول</h1>
+              <h1>DoorPasses</h1>
             </div>
             <div class="content">
               <h2>Hello ${data.fullName},</h2>
@@ -438,7 +438,7 @@ export class EmailService {
               <p>You can now use your pass again.</p>
             </div>
             <div class="footer">
-              <p>© 2025 Wusul. All rights reserved.</p>
+              <p>© 2025 DoorPasses. All rights reserved.</p>
             </div>
           </div>
         </body>
@@ -468,7 +468,7 @@ export class EmailService {
         <body>
           <div class="container">
             <div class="header">
-              <h1>وصول - Wusul</h1>
+              <h1>DoorPasses</h1>
             </div>
             <div class="content">
               <h2>مرحباً ${data.fullName}،</h2>
@@ -479,7 +479,7 @@ export class EmailService {
               <p>يرجى الاتصال بالإدارة لتجديد تصريحك إذا لزم الأمر.</p>
             </div>
             <div class="footer">
-              <p>© 2025 Wusul. جميع الحقوق محفوظة.</p>
+              <p>© 2025 DoorPasses. جميع الحقوق محفوظة.</p>
             </div>
           </div>
         </body>
@@ -502,7 +502,7 @@ export class EmailService {
         <body>
           <div class="container">
             <div class="header">
-              <h1>Wusul - وصول</h1>
+              <h1>DoorPasses</h1>
             </div>
             <div class="content">
               <h2>Hello ${data.fullName},</h2>
@@ -513,7 +513,7 @@ export class EmailService {
               <p>Please contact administration to renew your pass if needed.</p>
             </div>
             <div class="footer">
-              <p>© 2025 Wusul. All rights reserved.</p>
+              <p>© 2025 DoorPasses. All rights reserved.</p>
             </div>
           </div>
         </body>

@@ -1,7 +1,7 @@
 {
-  "name": "wusul",
+  "name": "doorpasses",
   "version": "1.0.0",
-  "description": "Official Node.js SDK for Wusul - Digital Access Control Platform",
+  "description": "Official Node.js SDK for DoorPasses - Digital Access Control Platform",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "files": [
@@ -16,7 +16,7 @@
     "prepublishOnly": "npm run build"
   },
   "keywords": [
-    "wusul",
+    "doorpasses",
     "access-control",
     "nfc",
     "digital-wallet",
@@ -26,17 +26,17 @@
     "sdk",
     "api-client"
   ],
-  "author": "Wusul Team",
+  "author": "DoorPasses Team",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/mohammedzamakhan/wusul.git",
+    "url": "https://github.com/mohammedzamakhan/doorpasses.git",
     "directory": "packages/node-sdk"
   },
   "bugs": {
-    "url": "https://github.com/mohammedzamakhan/wusul/issues"
+    "url": "https://github.com/mohammedzamakhan/doorpasses/issues"
   },
-  "homepage": "https://github.com/mohammedzamakhan/wusul#readme",
+  "homepage": "https://github.com/mohammedzamakhan/doorpasses#readme",
   "engines": {
     "node": ">=16.0.0"
   },

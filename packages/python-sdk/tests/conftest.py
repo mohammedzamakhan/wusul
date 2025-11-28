@@ -15,8 +15,8 @@ def shared_secret():
 
 
 @pytest.fixture
-def wusul_client(account_id, shared_secret):
-    """Wusul client fixture."""
-    from wusul import Wusul
+def doorpasses_client(account_id, shared_secret):
+    """DoorPasses client fixture."""
+    from doorpasses import DoorPasses
 
-    return Wusul(account_id, shared_secret)
+    return DoorPasses(account_id, shared_secret)

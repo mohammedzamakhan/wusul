@@ -7,7 +7,7 @@ description: 'Update access pass information'
 ## Endpoint
 
 ```
-PATCH https://api.wusul.com/v1/access-passes/:id
+PATCH https://api.doorpasses.com/v1/access-passes/:id
 ```
 
 ## Authentication
@@ -85,7 +85,7 @@ All fields are optional. Only include fields you want to update:
 
 <CodeGroup>
 ```bash cURL
-curl -X PATCH https://api.wusul.com/v1/access-passes/0xp4551d \
+curl -X PATCH https://api.doorpasses.com/v1/access-passes/0xp4551d \
   -H "Content-Type: application/json" \
   -H "X-ACCT-ID: your-account-id" \
   -H "X-PAYLOAD-SIG: generated-signature" \

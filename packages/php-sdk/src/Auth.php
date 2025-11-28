@@ -1,9 +1,9 @@
 <?php
 
-namespace Wusul;
+namespace DoorPasses;
 
 /**
- * Authentication utilities for Wusul API
+ * Authentication utilities for DoorPasses API
  */
 class Auth
 {
@@ -21,7 +21,7 @@ class Auth
 
     /**
      * Creates a signature for a payload using the shared secret
-     * Following the Wusul-style authentication:
+     * Following the DoorPasses-style authentication:
      * SHA256(shared_secret + base64_encoded_payload).hexdigest()
      *
      * @param string $sharedSecret The shared secret

@@ -1,19 +1,19 @@
 import { HttpClient } from './http-client';
 import { AccessPasses } from './resources/access-passes';
 import { Console } from './resources/console';
-import { WusulConfig } from './types';
+import { DoorPassesConfig } from './types';
 
 /**
- * Main Wusul SDK client
+ * Main DoorPasses SDK client
  *
  * @example
  * ```typescript
- * import Wusul from 'wusul';
+ * import DoorPasses from 'doorpasses';
  *
- * const accountId = process.env.WUSUL_ACCOUNT_ID;
- * const sharedSecret = process.env.WUSUL_SHARED_SECRET;
+ * const accountId = process.env.DOORPASSES_ACCOUNT_ID;
+ * const sharedSecret = process.env.DOORPASSES_SHARED_SECRET;
  *
- * const client = new Wusul(accountId, sharedSecret);
+ * const client = new DoorPasses(accountId, sharedSecret);
  *
  * // Issue an access pass
  * const accessPass = await client.accessPasses.issue({
@@ -26,7 +26,7 @@ import { WusulConfig } from './types';
  * });
  * ```
  */
-export class Wusul {
+export class DoorPasses {
   private http: HttpClient;
 
   /**
@@ -40,39 +40,39 @@ export class Wusul {
   public readonly console: Console;
 
   /**
-   * Creates a new Wusul client instance
+   * Creates a new DoorPasses client instance
    *
-   * @param accountId - Your Wusul account ID (X-ACCT-ID)
-   * @param sharedSecret - Your Wusul shared secret for signing requests
+   * @param accountId - Your DoorPasses account ID (X-ACCT-ID)
+   * @param sharedSecret - Your DoorPasses shared secret for signing requests
    * @param options - Optional configuration
-   * @param options.baseUrl - Base URL for the Wusul API (default: https://api.wusul.io)
+   * @param options.baseUrl - Base URL for the DoorPasses API (default: https://api.doorpasses.io)
    * @param options.timeout - Request timeout in milliseconds (default: 30000)
    *
    * @example
    * ```typescript
    * // Using environment variables
-   * const client = new Wusul(
-   *   process.env.WUSUL_ACCOUNT_ID!,
-   *   process.env.WUSUL_SHARED_SECRET!
+   * const client = new DoorPasses(
+   *   process.env.DOORPASSES_ACCOUNT_ID!,
+   *   process.env.DOORPASSES_SHARED_SECRET!
    * );
    *
    * // With custom configuration
-   * const client = new Wusul(
+   * const client = new DoorPasses(
    *   accountId,
    *   sharedSecret,
    *   {
-   *     baseUrl: 'https://api.wusul.io',
+   *     baseUrl: 'https://api.doorpasses.io',
    *     timeout: 60000
    *   }
    * );
    * ```
    */
-  constructor(accountId: string, sharedSecret: string, options?: Partial<WusulConfig>) {
+  constructor(accountId: string, sharedSecret: string, options?: Partial<DoorPassesConfig>) {
     if (!accountId || !sharedSecret) {
       throw new Error('accountId and sharedSecret are required');
     }
 
-    const baseUrl = options?.baseUrl || 'https://api.wusul.io';
+    const baseUrl = options?.baseUrl || 'https://api.doorpasses.io';
     const timeout = options?.timeout || 30000;
 
     this.http = new HttpClient(accountId, sharedSecret, baseUrl, timeout);
@@ -90,4 +90,4 @@ export class Wusul {
   }
 }
 
-export default Wusul;
+export default DoorPasses;

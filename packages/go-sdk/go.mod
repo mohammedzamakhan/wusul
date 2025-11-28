@@ -1,3 +1,3 @@
-module github.com/mohammedzamakhan/wusul/packages/go-sdk
+module github.com/mohammedzamakhan/doorpasses/packages/go-sdk
 
 go 1.21

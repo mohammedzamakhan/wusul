@@ -6,7 +6,7 @@
          failOnRisky="true"
          failOnWarning="true">
     <testsuites>
-        <testsuite name="Wusul PHP SDK Test Suite">
+        <testsuite name="DoorPasses PHP SDK Test Suite">
             <directory>tests</directory>
         </testsuite>
     </testsuites>

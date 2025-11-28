@@ -1,6 +1,6 @@
-# Wusul Documentation
+# DoorPasses Documentation
 
-This directory contains the Wusul API documentation built with [Mintlify](https://mintlify.com).
+This directory contains the DoorPasses API documentation built with [Mintlify](https://mintlify.com).
 
 ## Getting Started
 

@@ -3,17 +3,17 @@ requires = ["setuptools>=61.0", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "wusul"
+name = "doorpasses"
 version = "1.0.0"
-description = "Official Python SDK for Wusul - Digital Access Control Platform"
+description = "Official Python SDK for DoorPasses - Digital Access Control Platform"
 readme = "README.md"
 requires-python = ">=3.8"
 license = {text = "MIT"}
 authors = [
-    {name = "Wusul Team"}
+    {name = "DoorPasses Team"}
 ]
 keywords = [
-    "wusul",
+    "doorpasses",
     "access-control",
     "nfc",
     "digital-wallet",
@@ -50,20 +50,20 @@ dev = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/mohammedzamakhan/wusul"
-Documentation = "https://docs.wusul.io"
-Repository = "https://github.com/mohammedzamakhan/wusul.git"
-Issues = "https://github.com/mohammedzamakhan/wusul/issues"
+Homepage = "https://github.com/mohammedzamakhan/doorpasses"
+Documentation = "https://docs.doorpasses.io"
+Repository = "https://github.com/mohammedzamakhan/doorpasses.git"
+Issues = "https://github.com/mohammedzamakhan/doorpasses/issues"
 
 [tool.setuptools]
-packages = ["wusul", "wusul.resources"]
+packages = ["doorpasses", "doorpasses.resources"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 python_files = ["test_*.py"]
 python_classes = ["Test*"]
 python_functions = ["test_*"]
-addopts = "-v --cov=wusul --cov-report=term-missing --cov-report=html --cov-report=xml"
+addopts = "-v --cov=doorpasses --cov-report=term-missing --cov-report=html --cov-report=xml"
 
 [tool.black]
 line-length = 100

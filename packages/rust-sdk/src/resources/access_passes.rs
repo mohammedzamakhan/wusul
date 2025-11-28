@@ -25,10 +25,10 @@ impl AccessPasses {
     /// # Example
     ///
     /// ```no_run
-    /// use wusul::{Wusul, types::IssueAccessPassParams};
+    /// use doorpasses::{DoorPasses, types::IssueAccessPassParams};
     ///
     /// # async fn example() -> Result<(), Box<dyn std::error::Error>> {
-    /// let client = Wusul::new("account_id".to_string(), "shared_secret".to_string())?;
+    /// let client = DoorPasses::new("account_id".to_string(), "shared_secret".to_string())?;
     ///
     /// let params = IssueAccessPassParams {
     ///     card_template_id: "template_123".to_string(),
@@ -60,10 +60,10 @@ impl AccessPasses {
     /// # Example
     ///
     /// ```no_run
-    /// use wusul::{Wusul, types::{ListAccessPassesParams, AccessPassState}};
+    /// use doorpasses::{DoorPasses, types::{ListAccessPassesParams, AccessPassState}};
     ///
     /// # async fn example() -> Result<(), Box<dyn std::error::Error>> {
-    /// let client = Wusul::new("account_id".to_string(), "shared_secret".to_string())?;
+    /// let client = DoorPasses::new("account_id".to_string(), "shared_secret".to_string())?;
     ///
     /// let params = ListAccessPassesParams {
     ///     state: Some(AccessPassState::Active),
@@ -95,10 +95,10 @@ impl AccessPasses {
     /// # Example
     ///
     /// ```no_run
-    /// use wusul::{Wusul, types::UpdateAccessPassParams};
+    /// use doorpasses::{DoorPasses, types::UpdateAccessPassParams};
     ///
     /// # async fn example() -> Result<(), Box<dyn std::error::Error>> {
-    /// let client = Wusul::new("account_id".to_string(), "shared_secret".to_string())?;
+    /// let client = DoorPasses::new("account_id".to_string(), "shared_secret".to_string())?;
     ///
     /// let params = UpdateAccessPassParams {
     ///     access_pass_id: "pass_123".to_string(),
@@ -132,10 +132,10 @@ impl AccessPasses {
     /// # Example
     ///
     /// ```no_run
-    /// use wusul::Wusul;
+    /// use doorpasses::DoorPasses;
     ///
     /// # async fn example() -> Result<(), Box<dyn std::error::Error>> {
-    /// let client = Wusul::new("account_id".to_string(), "shared_secret".to_string())?;
+    /// let client = DoorPasses::new("account_id".to_string(), "shared_secret".to_string())?;
     ///
     /// let response = client.access_passes.suspend("pass_123").await?;
     /// println!("Suspend result: {:?}", response.message);
@@ -157,10 +157,10 @@ impl AccessPasses {
     /// # Example
     ///
     /// ```no_run
-    /// use wusul::Wusul;
+    /// use doorpasses::DoorPasses;
     ///
     /// # async fn example() -> Result<(), Box<dyn std::error::Error>> {
-    /// let client = Wusul::new("account_id".to_string(), "shared_secret".to_string())?;
+    /// let client = DoorPasses::new("account_id".to_string(), "shared_secret".to_string())?;
     ///
     /// let response = client.access_passes.resume("pass_123").await?;
     /// println!("Resume result: {:?}", response.message);
@@ -182,10 +182,10 @@ impl AccessPasses {
     /// # Example
     ///
     /// ```no_run
-    /// use wusul::Wusul;
+    /// use doorpasses::DoorPasses;
     ///
     /// # async fn example() -> Result<(), Box<dyn std::error::Error>> {
-    /// let client = Wusul::new("account_id".to_string(), "shared_secret".to_string())?;
+    /// let client = DoorPasses::new("account_id".to_string(), "shared_secret".to_string())?;
     ///
     /// let response = client.access_passes.unlink("pass_123").await?;
     /// println!("Unlink result: {:?}", response.message);
@@ -207,10 +207,10 @@ impl AccessPasses {
     /// # Example
     ///
     /// ```no_run
-    /// use wusul::Wusul;
+    /// use doorpasses::DoorPasses;
     ///
     /// # async fn example() -> Result<(), Box<dyn std::error::Error>> {
-    /// let client = Wusul::new("account_id".to_string(), "shared_secret".to_string())?;
+    /// let client = DoorPasses::new("account_id".to_string(), "shared_secret".to_string())?;
     ///
     /// let response = client.access_passes.delete("pass_123").await?;
     /// println!("Delete result: {:?}", response.message);

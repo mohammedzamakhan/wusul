@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
-import { Wusul } from '../../src/client';
+import { DoorPasses } from '../../src/client';
 import { AccessPass, AccessPassState } from '../../src/types';
 import axios from 'axios';
 
@@ -10,7 +10,7 @@ const mockedAxios = vi.mocked(axios, true);
 describe('Access Passes Integration Tests', () => {
   const testAccountId = 'test-account-123';
   const testSharedSecret = 'test-shared-secret-456';
-  let client: Wusul;
+  let client: DoorPasses;
   let mockAxiosInstance: any;
 
   beforeEach(() => {
@@ -32,7 +32,7 @@ describe('Access Passes Integration Tests', () => {
     };
 
     mockedAxios.create.mockReturnValue(mockAxiosInstance);
-    client = new Wusul(testAccountId, testSharedSecret);
+    client = new DoorPasses(testAccountId, testSharedSecret);
   });
 
   describe('Issue Access Pass', () => {
@@ -46,7 +46,7 @@ describe('Access Passes Integration Tests', () => {
         startDate: '2025-11-01T00:00:00Z',
         expirationDate: '2026-11-01T00:00:00Z',
         state: 'active',
-        url: 'https://wusul.io/install/pass_123',
+        url: 'https://doorpasses.io/install/pass_123',
         createdAt: '2025-11-02T00:00:00Z',
         updatedAt: '2025-11-02T00:00:00Z',
       };

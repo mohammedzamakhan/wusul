@@ -1,5 +1,5 @@
-use wusul::{
-    Wusul,
+use doorpasses::{
+    DoorPasses,
     types::{
         IssueAccessPassParams, ListAccessPassesParams, UpdateAccessPassParams,
         AccessPassState, Classification,
@@ -9,12 +9,12 @@ use wusul::{
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn std::error::Error>> {
     // Initialize client
-    let account_id = std::env::var("WUSUL_ACCOUNT_ID")
-        .expect("WUSUL_ACCOUNT_ID environment variable not set");
-    let shared_secret = std::env::var("WUSUL_SHARED_SECRET")
-        .expect("WUSUL_SHARED_SECRET environment variable not set");
+    let account_id = std::env::var("DOORPASSES_ACCOUNT_ID")
+        .expect("DOORPASSES_ACCOUNT_ID environment variable not set");
+    let shared_secret = std::env::var("DOORPASSES_SHARED_SECRET")
+        .expect("DOORPASSES_SHARED_SECRET environment variable not set");
 
-    let client = Wusul::new(account_id, shared_secret)?;
+    let client = DoorPasses::new(account_id, shared_secret)?;
 
     // Issue a new access pass
     println!("=== Issuing Access Pass ===");

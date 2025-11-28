@@ -21,7 +21,7 @@
     "build": {
       "executor": "nx:run-commands",
       "options": {
-        "command": "cd packages/ruby-sdk && gem build wusul.gemspec",
+        "command": "cd packages/ruby-sdk && gem build doorpasses.gemspec",
         "color": true
       },
       "outputs": ["{projectRoot}/*.gem"]

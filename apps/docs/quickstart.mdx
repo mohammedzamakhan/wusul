@@ -1,6 +1,6 @@
 ---
 title: 'Quickstart'
-description: 'Get started with Wusul API in under 5 minutes'
+description: 'Get started with DoorPasses API in under 5 minutes'
 ---
 
 ## Prerequisites
@@ -11,48 +11,48 @@ Before you begin, ensure you have:
 <Check>A valid card template ID</Check>
 <Check>Your development environment set up</Check>
 
-If you don't have API credentials yet, contact our team at sales@wusul.com
+If you don't have API credentials yet, contact our team at sales@doorpasses.com
 
 ## Installation
 
 <Tabs>
   <Tab title="Node.js">
     ```bash
-    npm install @wusul/node-sdk
+    npm install @doorpasses/node-sdk
     ```
   </Tab>
   <Tab title="Python">
     ```bash
-    pip install wusul-sdk
+    pip install doorpasses-sdk
     ```
   </Tab>
   <Tab title="PHP">
     ```bash
-    composer require wusul/php-sdk
+    composer require doorpasses/php-sdk
     ```
   </Tab>
   <Tab title="Ruby">
     ```bash
-    gem install wusul-sdk
+    gem install doorpasses-sdk
     ```
   </Tab>
   <Tab title="Java">
     ```xml
     <dependency>
-      <groupId>com.wusul</groupId>
-      <artifactId>wusul-sdk</artifactId>
+      <groupId>com.doorpasses</groupId>
+      <artifactId>doorpasses-sdk</artifactId>
       <version>1.0.0</version>
     </dependency>
     ```
   </Tab>
   <Tab title="Go">
     ```bash
-    go get github.com/wusul/go-sdk
+    go get github.com/doorpasses/go-sdk
     ```
   </Tab>
   <Tab title="C#">
     ```bash
-    dotnet add package Wusul.SDK
+    dotnet add package DoorPasses.SDK
     ```
   </Tab>
 </Tabs>
@@ -64,13 +64,13 @@ Let's issue your first access pass!
 <Tabs>
   <Tab title="Node.js">
     ```javascript
-    const { WusulClient } = require('@wusul/node-sdk');
+    const { DoorPassesClient } = require('@doorpasses/node-sdk');
 
     // Initialize the client
-    const client = new WusulClient({
+    const client = new DoorPassesClient({
       accountId: 'your-account-id',
       sharedSecret: 'your-shared-secret',
-      baseUrl: 'https://api.wusul.com' // Optional, defaults to production
+      baseUrl: 'https://api.doorpasses.com' // Optional, defaults to production
     });
 
     // Issue an access pass
@@ -101,13 +101,13 @@ Let's issue your first access pass!
   </Tab>
   <Tab title="Python">
     ```python
-    from wusul import WusulClient
+    from doorpasses import DoorPassesClient
 
     # Initialize the client
-    client = WusulClient(
+    client = DoorPassesClient(
         account_id='your-account-id',
         shared_secret='your-shared-secret',
-        base_url='https://api.wusul.com'  # Optional
+        base_url='https://api.doorpasses.com'  # Optional
     )
 
     # Issue an access pass
@@ -144,7 +144,7 @@ Let's issue your first access pass!
     SIGNATURE=$(echo -n "${SHARED_SECRET}${BASE64_PAYLOAD}" | sha256sum | awk '{print $1}')
 
     # Make the API call
-    curl -X POST https://api.wusul.com/v1/access-passes \
+    curl -X POST https://api.doorpasses.com/v1/access-passes \
       -H "Content-Type: application/json" \
       -H "X-ACCT-ID: your-account-id" \
       -H "X-PAYLOAD-SIG: $SIGNATURE" \
@@ -162,7 +162,7 @@ A successful response will look like this:
   "success": true,
   "data": {
     "id": "0xp4551d",
-    "install_url": "https://wusul.com/install/0xp4551d",
+    "install_url": "https://doorpasses.com/install/0xp4551d",
     "state": "PENDING",
     "created_at": "2025-01-15T10:30:00Z"
   },
@@ -220,5 +220,5 @@ A successful response will look like this:
 ## Need Help?
 
 <Card title="Get Support" icon="life-ring">
-  Having trouble? Reach out to our support team at support@wusul.com
+  Having trouble? Reach out to our support team at support@doorpasses.com
 </Card>

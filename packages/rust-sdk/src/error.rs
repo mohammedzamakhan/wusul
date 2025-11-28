@@ -1,11 +1,11 @@
 use thiserror::Error;
 
-/// Result type for Wusul SDK operations
-pub type Result<T> = std::result::Result<T, WusulError>;
+/// Result type for DoorPasses SDK operations
+pub type Result<T> = std::result::Result<T, DoorPassesError>;
 
-/// Errors that can occur when using the Wusul SDK
+/// Errors that can occur when using the DoorPasses SDK
 #[derive(Error, Debug)]
-pub enum WusulError {
+pub enum DoorPassesError {
     /// HTTP request failed
     #[error("HTTP request failed: {0}")]
     HttpError(#[from] reqwest::Error),

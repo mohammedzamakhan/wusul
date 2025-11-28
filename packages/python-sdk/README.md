@@ -1,27 +1,27 @@
-# Wusul Python SDK
+# DoorPasses Python SDK
 
-Official Python SDK for [Wusul](https://wusul.io) - Digital Access Control Platform for the MENA region.
+Official Python SDK for [DoorPasses](https://doorpasses.io) - Digital Access Control Platform for the MENA region.
 
-[![PyPI version](https://img.shields.io/pypi/v/wusul.svg)](https://pypi.org/project/wusul/)
+[![PyPI version](https://img.shields.io/pypi/v/doorpasses.svg)](https://pypi.org/project/doorpasses/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Python Versions](https://img.shields.io/pypi/pyversions/wusul.svg)](https://pypi.org/project/wusul/)
+[![Python Versions](https://img.shields.io/pypi/pyversions/doorpasses.svg)](https://pypi.org/project/doorpasses/)
 
 ## Installation
 
 ```bash
-pip install wusul
+pip install doorpasses
 ```
 
 ## Quick Start
 
 ```python
-from wusul import Wusul
+from doorpasses import DoorPasses
 import os
 
-account_id = os.environ.get("WUSUL_ACCOUNT_ID")
-shared_secret = os.environ.get("WUSUL_SHARED_SECRET")
+account_id = os.environ.get("DOORPASSES_ACCOUNT_ID")
+shared_secret = os.environ.get("DOORPASSES_SHARED_SECRET")
 
-client = Wusul(account_id, shared_secret)
+client = DoorPasses(account_id, shared_secret)
 
 # Issue an access pass
 access_pass = client.access_passes.issue({
@@ -39,28 +39,28 @@ print(f"Access pass created: {access_pass['url']}")
 
 ## Authentication
 
-Wusul uses a dual authentication mechanism:
+DoorPasses uses a dual authentication mechanism:
 
 1. **X-ACCT-ID header**: Your static account ID
 2. **X-PAYLOAD-SIG header**: A SHA256 signature of your payload using your shared secret
 
-You can find both keys in your Wusul console on the API keys page. The SDK handles authentication automatically.
+You can find both keys in your DoorPasses console on the API keys page. The SDK handles authentication automatically.
 
 ## Usage
 
 ### Initialize the Client
 
 ```python
-from wusul import Wusul
+from doorpasses import DoorPasses
 
 # Basic initialization
-client = Wusul(account_id, shared_secret)
+client = DoorPasses(account_id, shared_secret)
 
 # With custom configuration
-client = Wusul(
+client = DoorPasses(
     account_id,
     shared_secret,
-    base_url="https://api.wusul.io",
+    base_url="https://api.doorpasses.io",
     timeout=60000  # 60 seconds
 )
 ```
@@ -270,7 +270,7 @@ except Exception as error:
 The SDK includes comprehensive type hints for better IDE support:
 
 ```python
-from wusul import Wusul, IssueAccessPassParams, AccessPass
+from doorpasses import DoorPasses, IssueAccessPassParams, AccessPass
 from typing import Dict
 
 params: IssueAccessPassParams = {
@@ -290,22 +290,22 @@ It's recommended to store your credentials in environment variables:
 
 ```bash
 # .env
-WUSUL_ACCOUNT_ID=your_account_id
-WUSUL_SHARED_SECRET=your_shared_secret
+DOORPASSES_ACCOUNT_ID=your_account_id
+DOORPASSES_SHARED_SECRET=your_shared_secret
 ```
 
 Then use them in your code:
 
 ```python
-from wusul import Wusul
+from doorpasses import DoorPasses
 import os
 from dotenv import load_dotenv
 
 load_dotenv()
 
-client = Wusul(
-    os.environ.get("WUSUL_ACCOUNT_ID"),
-    os.environ.get("WUSUL_SHARED_SECRET")
+client = DoorPasses(
+    os.environ.get("DOORPASSES_ACCOUNT_ID"),
+    os.environ.get("DOORPASSES_SHARED_SECRET")
 )
 ```
 
@@ -327,25 +327,25 @@ pytest
 ### Run Tests with Coverage
 
 ```bash
-pytest --cov=wusul --cov-report=html
+pytest --cov=doorpasses --cov-report=html
 ```
 
 ### Format Code
 
 ```bash
-black wusul tests
+black doorpasses tests
 ```
 
 ### Type Checking
 
 ```bash
-mypy wusul
+mypy doorpasses
 ```
 
 ### Linting
 
 ```bash
-ruff check wusul tests
+ruff check doorpasses tests
 ```
 
 ## Examples
@@ -354,13 +354,13 @@ Check out the [examples directory](../../examples) for complete working examples
 
 ## API Reference
 
-For detailed API documentation, visit [https://docs.wusul.io](https://docs.wusul.io)
+For detailed API documentation, visit [https://docs.doorpasses.io](https://docs.doorpasses.io)
 
 ## Support
 
-- Documentation: [https://docs.wusul.io](https://docs.wusul.io)
-- GitHub Issues: [https://github.com/mohammedzamakhan/wusul/issues](https://github.com/mohammedzamakhan/wusul/issues)
-- Email: support@wusul.io
+- Documentation: [https://docs.doorpasses.io](https://docs.doorpasses.io)
+- GitHub Issues: [https://github.com/mohammedzamakhan/doorpasses/issues](https://github.com/mohammedzamakhan/doorpasses/issues)
+- Email: support@doorpasses.io
 
 ## License
 

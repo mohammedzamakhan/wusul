@@ -1,22 +1,22 @@
 #!/usr/bin/env ruby
 
-# Example usage of the Wusul Ruby SDK
+# Example usage of the DoorPasses Ruby SDK
 # This demonstrates how to use the SDK to manage access passes
 
-require 'wusul'
+require 'doorpasses'
 
 # Initialize the client with your credentials
-account_id = ENV['WUSUL_ACCOUNT_ID']
-shared_secret = ENV['WUSUL_SHARED_SECRET']
+account_id = ENV['DOORPASSES_ACCOUNT_ID']
+shared_secret = ENV['DOORPASSES_SHARED_SECRET']
 
 unless account_id && shared_secret
-  puts 'Error: Please set WUSUL_ACCOUNT_ID and WUSUL_SHARED_SECRET environment variables'
+  puts 'Error: Please set DOORPASSES_ACCOUNT_ID and DOORPASSES_SHARED_SECRET environment variables'
   exit 1
 end
 
-client = Wusul::Client.new(account_id, shared_secret)
+client = DoorPasses::Client.new(account_id, shared_secret)
 
-puts '=== Wusul Ruby SDK Example ==='
+puts '=== DoorPasses Ruby SDK Example ==='
 puts
 
 # 1. Health Check
@@ -24,7 +24,7 @@ puts '1. Checking API health...'
 begin
   health = client.health
   puts "   ✓ API is healthy: #{health}"
-rescue Wusul::WusulError => e
+rescue DoorPasses::DoorPassesError => e
   puts "   ✗ Health check failed: #{e.message}"
 end
 puts
@@ -53,7 +53,7 @@ begin
   puts "   ✓ Access pass issued successfully!"
   puts "   Install URL: #{access_pass['url']}"
   card_id = access_pass['id']
-rescue Wusul::WusulError => e
+rescue DoorPasses::DoorPassesError => e
   puts "   ✗ Failed to issue access pass: #{e.message}"
   card_id = nil
 end
@@ -67,7 +67,7 @@ begin
   passes.first(3).each do |pass|
     puts "     - #{pass['full_name']} (#{pass['state']})"
   end
-rescue Wusul::WusulError => e
+rescue DoorPasses::DoorPassesError => e
   puts "   ✗ Failed to list access passes: #{e.message}"
 end
 puts
@@ -77,7 +77,7 @@ puts '4. Filtering active access passes...'
 begin
   active_passes = client.access_passes.list(state: 'active')
   puts "   ✓ Found #{active_passes.length} active pass(es)"
-rescue Wusul::WusulError => e
+rescue DoorPasses::DoorPassesError => e
   puts "   ✗ Failed to filter access passes: #{e.message}"
 end
 puts
@@ -91,7 +91,7 @@ if card_id
       title: 'Senior Software Engineer'
     )
     puts "   ✓ Access pass updated successfully!"
-  rescue Wusul::WusulError => e
+  rescue DoorPasses::DoorPassesError => e
     puts "   ✗ Failed to update access pass: #{e.message}"
   end
   puts
@@ -103,7 +103,7 @@ if card_id
   begin
     client.access_passes.suspend(card_id)
     puts "   ✓ Access pass suspended successfully!"
-  rescue Wusul::WusulError => e
+  rescue DoorPasses::DoorPassesError => e
     puts "   ✗ Failed to suspend access pass: #{e.message}"
   end
   puts
@@ -115,7 +115,7 @@ if card_id
   begin
     client.access_passes.resume(card_id)
     puts "   ✓ Access pass resumed successfully!"
-  rescue Wusul::WusulError => e
+  rescue DoorPasses::DoorPassesError => e
     puts "   ✗ Failed to resume access pass: #{e.message}"
   end
   puts
@@ -136,9 +136,9 @@ begin
     }
   )
   puts "   ✓ Template created: #{template['id']}"
-rescue Wusul::ForbiddenError
+rescue DoorPasses::ForbiddenError
   puts '   ⚠ Skipped - Enterprise feature not available'
-rescue Wusul::WusulError => e
+rescue DoorPasses::DoorPassesError => e
   puts "   ✗ Failed to create template: #{e.message}"
 end
 puts
@@ -146,5 +146,5 @@ puts
 puts '=== Example completed ==='
 puts
 puts 'For more examples and documentation, visit:'
-puts '  https://docs.wusul.io'
-puts '  https://github.com/mohammedzamakhan/wusul'
+puts '  https://docs.doorpasses.io'
+puts '  https://github.com/mohammedzamakhan/doorpasses'

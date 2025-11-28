@@ -5,7 +5,7 @@ description: 'Learn how to authenticate your API requests'
 
 ## Overview
 
-Wusul uses a **dual authentication mechanism** to ensure secure API access. Every API request must include two headers:
+DoorPasses uses a **dual authentication mechanism** to ensure secure API access. Every API request must include two headers:
 
 1. **X-ACCT-ID**: Your static account identifier
 2. **X-PAYLOAD-SIG**: A SHA256 signature of the request payload
@@ -229,7 +229,7 @@ The signature is generated using the following steps:
     import java.util.Base64;
     import com.google.gson.Gson;
 
-    public class WusulAuth {
+    public class DoorPassesAuth {
         public static String generatePayloadSignature(String sharedSecret, Object payload)
             throws Exception {
             // Convert payload to JSON
@@ -266,7 +266,7 @@ The signature is generated using the following steps:
     using System.Text;
     using System.Text.Json;
 
-    public class WusulAuth
+    public class DoorPassesAuth
     {
         public static string GeneratePayloadSignature(string sharedSecret, object payload)
         {
@@ -306,15 +306,15 @@ Use this simple test to verify your authentication is working:
 
 <CodeGroup>
 ```bash cURL
-curl -X GET https://api.wusul.com/v1/health \
+curl -X GET https://api.doorpasses.com/v1/health \
   -H "X-ACCT-ID: your-account-id" \
   -H "X-PAYLOAD-SIG: $(echo -n 'your-shared-secret' | sha256sum | awk '{print $1}')"
 ```
 
 ```javascript Node.js
-const { WusulClient } = require('@wusul/node-sdk');
+const { DoorPassesClient } = require('@doorpasses/node-sdk');
 
-const client = new WusulClient({
+const client = new DoorPassesClient({
   accountId: 'your-account-id',
   sharedSecret: 'your-shared-secret'
 });

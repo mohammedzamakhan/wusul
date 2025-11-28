@@ -1,16 +1,16 @@
 /**
- * Wusul SDK - Official Node.js SDK for Wusul Digital Access Control Platform
+ * DoorPasses SDK - Official Node.js SDK for DoorPasses Digital Access Control Platform
  *
  * @packageDocumentation
  */
 
-export { Wusul as default } from './client';
-export { Wusul } from './client';
+export { DoorPasses as default } from './client';
+export { DoorPasses } from './client';
 
 // Export types
 export type {
-  WusulConfig,
-  WusulResponse,
+  DoorPassesConfig,
+  DoorPassesResponse,
   AccessPass,
   AccessPassState,
   IssueAccessPassParams,

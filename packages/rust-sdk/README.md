@@ -1,14 +1,14 @@
-# Wusul Rust SDK
+# DoorPasses Rust SDK
 
-Official Rust SDK for the [Wusul](https://wusul.io) digital access control platform. Manage digital access passes for Apple Wallet and Google Wallet with a type-safe, async-first API.
+Official Rust SDK for the [DoorPasses](https://doorpasses.io) digital access control platform. Manage digital access passes for Apple Wallet and Google Wallet with a type-safe, async-first API.
 
-[![Crates.io](https://img.shields.io/crates/v/wusul.svg)](https://crates.io/crates/wusul)
-[![Documentation](https://docs.rs/wusul/badge.svg)](https://docs.rs/wusul)
+[![Crates.io](https://img.shields.io/crates/v/doorpasses.svg)](https://crates.io/crates/doorpasses)
+[![Documentation](https://docs.rs/doorpasses/badge.svg)](https://docs.rs/doorpasses)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 ## Features
 
-- ✨ **Full API Coverage** - Complete implementation of the Wusul API
+- ✨ **Full API Coverage** - Complete implementation of the DoorPasses API
 - 🔒 **Type-Safe** - Leverages Rust's type system for compile-time safety
 - ⚡ **Async/Await** - Built on tokio for high-performance async operations
 - 🔐 **Automatic Authentication** - Handles request signing automatically
@@ -22,19 +22,19 @@ Add this to your `Cargo.toml`:
 
 ```toml
 [dependencies]
-wusul = "1.0"
+doorpasses = "1.0"
 tokio = { version = "1", features = ["full"] }
 ```
 
 ## Quick Start
 
 ```rust
-use wusul::{Wusul, types::IssueAccessPassParams};
+use doorpasses::{DoorPasses, types::IssueAccessPassParams};
 
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn std::error::Error>> {
     // Initialize the client
-    let client = Wusul::new(
+    let client = DoorPasses::new(
         "your_account_id".to_string(),
         "your_shared_secret".to_string()
     )?;
@@ -61,9 +61,9 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 ### Basic Configuration
 
 ```rust
-use wusul::Wusul;
+use doorpasses::DoorPasses;
 
-let client = Wusul::new(
+let client = DoorPasses::new(
     "account_id".to_string(),
     "shared_secret".to_string()
 )?;
@@ -72,17 +72,17 @@ let client = Wusul::new(
 ### Custom Configuration
 
 ```rust
-use wusul::{Wusul, WusulConfig};
+use doorpasses::{DoorPasses, DoorPassesConfig};
 use std::time::Duration;
 
-let config = WusulConfig::new(
+let config = DoorPassesConfig::new(
     "account_id".to_string(),
     "shared_secret".to_string()
 )
-.with_base_url("https://api.staging.wusul.io".to_string())
+.with_base_url("https://api.staging.doorpasses.io".to_string())
 .with_timeout(Duration::from_secs(60));
 
-let client = Wusul::with_config(config)?;
+let client = DoorPasses::with_config(config)?;
 ```
 
 ## Usage Examples
@@ -90,7 +90,7 @@ let client = Wusul::with_config(config)?;
 ### Managing Access Passes
 
 ```rust
-use wusul::{Wusul, types::{IssueAccessPassParams, ListAccessPassesParams, AccessPassState}};
+use doorpasses::{DoorPasses, types::{IssueAccessPassParams, ListAccessPassesParams, AccessPassState}};
 
 // Issue a new pass
 let params = IssueAccessPassParams {
@@ -136,7 +136,7 @@ client.access_passes.delete(&pass.id).await?;
 ### Managing Card Templates (Enterprise)
 
 ```rust
-use wusul::types::{CreateCardTemplateParams, Platform, UseCase, Protocol, CardTemplateDesign};
+use doorpasses::types::{CreateCardTemplateParams, Platform, UseCase, Protocol, CardTemplateDesign};
 
 // Create a template
 let design = CardTemplateDesign {
@@ -168,7 +168,7 @@ client.console.publish_template("template_id").await?;
 ### Event Logging
 
 ```rust
-use wusul::types::ReadEventLogParams;
+use doorpasses::types::ReadEventLogParams;
 
 let params = ReadEventLogParams {
     access_pass_id: Some("pass_123".to_string()),
@@ -205,17 +205,17 @@ let events = client.console.event_log(Some(params)).await?;
 The SDK uses a comprehensive error type:
 
 ```rust
-use wusul::error::{WusulError, Result};
+use doorpasses::error::{DoorPassesError, Result};
 
 match client.access_passes.issue(params).await {
     Ok(pass) => println!("Success: {}", pass.id),
-    Err(WusulError::ApiError { status, message }) => {
+    Err(DoorPassesError::ApiError { status, message }) => {
         eprintln!("API Error {}: {}", status, message);
     }
-    Err(WusulError::AuthError(msg)) => {
+    Err(DoorPassesError::AuthError(msg)) => {
         eprintln!("Authentication failed: {}", msg);
     }
-    Err(WusulError::NotFound(msg)) => {
+    Err(DoorPassesError::NotFound(msg)) => {
         eprintln!("Resource not found: {}", msg);
     }
     Err(e) => eprintln!("Error: {}", e),
@@ -240,8 +240,8 @@ cargo test
 
 ```bash
 # Set environment variables
-export WUSUL_ACCOUNT_ID=your_account_id
-export WUSUL_SHARED_SECRET=your_shared_secret
+export DOORPASSES_ACCOUNT_ID=your_account_id
+export DOORPASSES_SHARED_SECRET=your_shared_secret
 
 # Run example
 cargo run --example basic_usage
@@ -298,9 +298,9 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ## Support
 
-- 📖 [Documentation](https://docs.wusul.io)
-- 💬 [GitHub Issues](https://github.com/mohammedzamakhan/wusul/issues)
-- 🌐 [Website](https://wusul.io)
+- 📖 [Documentation](https://docs.doorpasses.io)
+- 💬 [GitHub Issues](https://github.com/mohammedzamakhan/doorpasses/issues)
+- 🌐 [Website](https://doorpasses.io)
 
 ## Related SDKs
 

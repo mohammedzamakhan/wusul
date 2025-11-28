@@ -1,4 +1,4 @@
-package wusul
+package doorpasses
 
 import (
 	"testing"
@@ -24,7 +24,7 @@ func TestNewClient(t *testing.T) {
 			accountID:    "test_account",
 			sharedSecret: "test_secret",
 			config: &Config{
-				BaseURL: "https://test.api.wusul.io",
+				BaseURL: "https://test.api.doorpasses.io",
 			},
 			wantErr: false,
 		},

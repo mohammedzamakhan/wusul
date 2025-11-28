@@ -1,19 +1,19 @@
 <?php
 
-namespace Wusul;
+namespace DoorPasses;
 
-use Wusul\Resources\AccessPasses;
-use Wusul\Resources\Console;
+use DoorPasses\Resources\AccessPasses;
+use DoorPasses\Resources\Console;
 
 /**
- * Main Wusul SDK client
+ * Main DoorPasses SDK client
  *
  * @example
  * ```php
- * use Wusul\Client;
+ * use DoorPasses\Client;
  *
- * $accountId = getenv('WUSUL_ACCOUNT_ID');
- * $sharedSecret = getenv('WUSUL_SHARED_SECRET');
+ * $accountId = getenv('DOORPASSES_ACCOUNT_ID');
+ * $sharedSecret = getenv('DOORPASSES_SHARED_SECRET');
  *
  * $client = new Client($accountId, $sharedSecret);
  *
@@ -43,12 +43,12 @@ class Client
     public Console $console;
 
     /**
-     * Creates a new Wusul client instance
+     * Creates a new DoorPasses client instance
      *
-     * @param string $accountId Your Wusul account ID (X-ACCT-ID)
-     * @param string $sharedSecret Your Wusul shared secret for signing requests
+     * @param string $accountId Your DoorPasses account ID (X-ACCT-ID)
+     * @param string $sharedSecret Your DoorPasses shared secret for signing requests
      * @param array $options Optional configuration
-     *                       - baseUrl: Base URL for the Wusul API (default: https://api.wusul.io)
+     *                       - baseUrl: Base URL for the DoorPasses API (default: https://api.doorpasses.io)
      *                       - timeout: Request timeout in seconds (default: 30)
      *
      * @throws \InvalidArgumentException If accountId or sharedSecret is empty
@@ -57,8 +57,8 @@ class Client
      * ```php
      * // Using environment variables
      * $client = new Client(
-     *     getenv('WUSUL_ACCOUNT_ID'),
-     *     getenv('WUSUL_SHARED_SECRET')
+     *     getenv('DOORPASSES_ACCOUNT_ID'),
+     *     getenv('DOORPASSES_SHARED_SECRET')
      * );
      *
      * // With custom configuration
@@ -66,7 +66,7 @@ class Client
      *     $accountId,
      *     $sharedSecret,
      *     [
-     *         'baseUrl' => 'https://api.wusul.io',
+     *         'baseUrl' => 'https://api.doorpasses.io',
      *         'timeout' => 60
      *     ]
      * );
@@ -78,7 +78,7 @@ class Client
             throw new \InvalidArgumentException('accountId and sharedSecret are required');
         }
 
-        $baseUrl = $options['baseUrl'] ?? 'https://api.wusul.io';
+        $baseUrl = $options['baseUrl'] ?? 'https://api.doorpasses.io';
         $timeout = $options['timeout'] ?? 30;
 
         $this->http = new HttpClient($accountId, $sharedSecret, $baseUrl, $timeout);

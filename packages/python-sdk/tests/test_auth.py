@@ -1,7 +1,7 @@
 """Tests for authentication module."""
 import pytest
 
-from wusul.auth import (
+from doorpasses.auth import (
     create_auth_headers,
     create_get_auth_headers,
     create_signature,

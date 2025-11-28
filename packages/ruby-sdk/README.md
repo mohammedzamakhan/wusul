@@ -1,13 +1,13 @@
-# Wusul Ruby SDK
+# DoorPasses Ruby SDK
 
-Official Ruby SDK for [Wusul](https://wusul.io) - Digital Access Control Platform for the MENA region.
+Official Ruby SDK for [DoorPasses](https://doorpasses.io) - Digital Access Control Platform for the MENA region.
 
 ## Installation
 
 Add this line to your application's Gemfile:
 
 ```ruby
-gem 'wusul'
+gem 'doorpasses'
 ```
 
 And then execute:
@@ -19,18 +19,18 @@ bundle install
 Or install it yourself as:
 
 ```bash
-gem install wusul
+gem install doorpasses
 ```
 
 ## Quick Start
 
 ```ruby
-require 'wusul'
+require 'doorpasses'
 
 # Initialize the client
-client = Wusul::Client.new(
-  ENV['WUSUL_ACCOUNT_ID'],
-  ENV['WUSUL_SHARED_SECRET']
+client = DoorPasses::Client.new(
+  ENV['DOORPASSES_ACCOUNT_ID'],
+  ENV['DOORPASSES_SHARED_SECRET']
 )
 
 # Issue an access pass
@@ -51,12 +51,12 @@ puts "Install URL: #{access_pass['url']}"
 
 ## Authentication
 
-The Wusul SDK uses a dual authentication mechanism:
+The DoorPasses SDK uses a dual authentication mechanism:
 
 1. **Account ID** (`X-ACCT-ID` header): A static account identifier
 2. **Shared Secret** (`X-PAYLOAD-SIG` header): Used to sign every API request
 
-You can find both keys in your [Wusul console](https://console.wusul.io) on the API keys page.
+You can find both keys in your [DoorPasses console](https://console.doorpasses.io) on the API keys page.
 
 The shared secret scheme works as follows:
 - For every request, the SDK uses your shared secret as the salt with a base64 encoded version of your payload
@@ -216,17 +216,17 @@ puts "Provisioning Credential ID: #{response['provisioningCredentialIdentifier']
 ### Custom Base URL
 
 ```ruby
-client = Wusul::Client.new(
+client = DoorPasses::Client.new(
   account_id,
   shared_secret,
-  base_url: 'https://api.custom.wusul.io'
+  base_url: 'https://api.custom.doorpasses.io'
 )
 ```
 
 ### Custom Timeout
 
 ```ruby
-client = Wusul::Client.new(
+client = DoorPasses::Client.new(
   account_id,
   shared_secret,
   timeout: 60_000 # in milliseconds
@@ -240,19 +240,19 @@ The SDK raises specific exceptions for different error cases:
 ```ruby
 begin
   access_pass = client.access_passes.issue(params)
-rescue Wusul::BadRequestError => e
+rescue DoorPasses::BadRequestError => e
   puts "Invalid request: #{e.message}"
-rescue Wusul::UnauthorizedError => e
+rescue DoorPasses::UnauthorizedError => e
   puts "Authentication failed: #{e.message}"
-rescue Wusul::ForbiddenError => e
+rescue DoorPasses::ForbiddenError => e
   puts "Access forbidden: #{e.message}"
-rescue Wusul::NotFoundError => e
+rescue DoorPasses::NotFoundError => e
   puts "Resource not found: #{e.message}"
-rescue Wusul::RateLimitError => e
+rescue DoorPasses::RateLimitError => e
   puts "Rate limit exceeded: #{e.message}"
-rescue Wusul::ServerError => e
+rescue DoorPasses::ServerError => e
   puts "Server error: #{e.message}"
-rescue Wusul::WusulError => e
+rescue DoorPasses::DoorPassesError => e
   puts "API error: #{e.message}"
 end
 ```
@@ -322,7 +322,7 @@ bundle exec rubocop -a
 
 ## Contributing
 
-Bug reports and pull requests are welcome on GitHub at https://github.com/mohammedzamakhan/wusul.
+Bug reports and pull requests are welcome on GitHub at https://github.com/mohammedzamakhan/doorpasses.
 
 ## License
 
@@ -330,10 +330,10 @@ The gem is available as open source under the terms of the [MIT License](https:/
 
 ## Support
 
-- 📧 Email: support@wusul.io
-- 📖 Documentation: https://docs.wusul.io
-- 🐛 Issue Tracker: https://github.com/mohammedzamakhan/wusul/issues
+- 📧 Email: support@doorpasses.io
+- 📖 Documentation: https://docs.doorpasses.io
+- 🐛 Issue Tracker: https://github.com/mohammedzamakhan/doorpasses/issues
 
-## About Wusul
+## About DoorPasses
 
-Wusul is the leading digital access control platform for the MENA region, enabling organizations to deploy NFC-based access passes on Apple Wallet and Google Wallet.
+DoorPasses is the leading digital access control platform for the MENA region, enabling organizations to deploy NFC-based access passes on Apple Wallet and Google Wallet.

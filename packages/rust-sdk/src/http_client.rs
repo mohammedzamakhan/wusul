@@ -1,10 +1,10 @@
 use crate::auth::{create_auth_headers, create_get_auth_headers};
-use crate::error::{Result, WusulError};
+use crate::error::{Result, DoorPassesError};
 use reqwest::{Client, Response, StatusCode};
 use serde::de::DeserializeOwned;
 use std::time::Duration;
 
-/// HTTP client for making authenticated requests to the Wusul API
+/// HTTP client for making authenticated requests to the DoorPasses API
 pub struct HttpClient {
     client: Client,
     account_id: String,
@@ -23,7 +23,7 @@ impl HttpClient {
         let client = Client::builder()
             .timeout(timeout)
             .build()
-            .map_err(WusulError::HttpError)?;
+            .map_err(DoorPassesError::HttpError)?;
 
         Ok(Self {
             client,
@@ -158,13 +158,13 @@ impl HttpClient {
                 .unwrap_or_else(|_| "Unknown error".to_string());
 
             Err(match status {
-                StatusCode::NOT_FOUND => WusulError::NotFound(error_message),
-                StatusCode::TOO_MANY_REQUESTS => WusulError::RateLimitExceeded,
-                StatusCode::REQUEST_TIMEOUT => WusulError::Timeout,
+                StatusCode::NOT_FOUND => DoorPassesError::NotFound(error_message),
+                StatusCode::TOO_MANY_REQUESTS => DoorPassesError::RateLimitExceeded,
+                StatusCode::REQUEST_TIMEOUT => DoorPassesError::Timeout,
                 StatusCode::UNAUTHORIZED | StatusCode::FORBIDDEN => {
-                    WusulError::AuthError(error_message)
+                    DoorPassesError::AuthError(error_message)
                 }
-                _ => WusulError::ApiError {
+                _ => DoorPassesError::ApiError {
                     status: status_code,
                     message: error_message,
                 },
@@ -182,7 +182,7 @@ mod tests {
         let client = HttpClient::new(
             "test_account".to_string(),
             "test_secret".to_string(),
-            "https://api.wusul.io".to_string(),
+            "https://api.doorpasses.io".to_string(),
             Duration::from_secs(30),
         );
 
@@ -194,12 +194,12 @@ mod tests {
         let client = HttpClient::new(
             "test_account".to_string(),
             "test_secret".to_string(),
-            "https://api.wusul.io".to_string(),
+            "https://api.doorpasses.io".to_string(),
             Duration::from_secs(30),
         )
         .unwrap();
 
-        assert_eq!(client.base_url, "https://api.wusul.io");
+        assert_eq!(client.base_url, "https://api.doorpasses.io");
         assert_eq!(client.account_id, "test_account");
     }
 }

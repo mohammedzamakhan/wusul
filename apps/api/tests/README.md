@@ -1,6 +1,6 @@
 # Integration Tests
 
-This directory contains integration tests for the Wusul API using Vitest and Supertest.
+This directory contains integration tests for the DoorPasses API using Vitest and Supertest.
 
 ## Overview
 
@@ -37,7 +37,7 @@ Before running the tests, ensure you have:
 
 ```env
 NODE_ENV=test
-DATABASE_URL=postgresql://user:password@localhost:5432/wusul_test
+DATABASE_URL=postgresql://user:password@localhost:5432/doorpasses_test
 REDIS_HOST=localhost
 REDIS_PORT=6379
 REDIS_PASSWORD=

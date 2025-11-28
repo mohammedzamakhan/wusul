@@ -45,7 +45,7 @@ class AccessPassService {
       const exId = generateExternalId(14);
 
       // Generate install URL (this would be a real URL in production)
-      const installUrl = `https://wusul.com/install/${exId}`;
+      const installUrl = `https://doorpasses.com/install/${exId}`;
 
       // Create access pass
       const accessPass = await prisma.accessPass.create({

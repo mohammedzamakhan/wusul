@@ -1,6 +1,6 @@
 ---
 title: 'Installation'
-description: 'Get started with the Wusul Rust SDK'
+description: 'Get started with the DoorPasses Rust SDK'
 ---
 
 ## Requirements
@@ -10,11 +10,11 @@ description: 'Get started with the Wusul Rust SDK'
 
 ## Installation
 
-Add the Wusul SDK to your `Cargo.toml`:
+Add the DoorPasses SDK to your `Cargo.toml`:
 
 ```toml
 [dependencies]
-wusul = "1.0"
+doorpasses = "1.0"
 tokio = { version = "1", features = ["full"] }
 ```
 
@@ -24,11 +24,11 @@ Create a new Rust project and add the SDK:
 
 ```bash
 # Create a new project
-cargo new my-wusul-app
-cd my-wusul-app
+cargo new my-doorpasses-app
+cd my-doorpasses-app
 
-# Add wusul to dependencies
-cargo add wusul
+# Add doorpasses to dependencies
+cargo add doorpasses
 cargo add tokio --features full
 ```
 
@@ -37,12 +37,12 @@ cargo add tokio --features full
 Here's a simple example to get you started:
 
 ```rust
-use wusul::{Wusul, types::IssueAccessPassParams};
+use doorpasses::{DoorPasses, types::IssueAccessPassParams};
 
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn std::error::Error>> {
     // Initialize the client
-    let client = Wusul::new(
+    let client = DoorPasses::new(
         "your_account_id".to_string(),
         "your_shared_secret".to_string()
     )?;
@@ -73,30 +73,30 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 ### Using Environment Variables
 
 ```rust
-use wusul::Wusul;
+use doorpasses::DoorPasses;
 
-let account_id = std::env::var("WUSUL_ACCOUNT_ID")
-    .expect("WUSUL_ACCOUNT_ID not set");
-let shared_secret = std::env::var("WUSUL_SHARED_SECRET")
-    .expect("WUSUL_SHARED_SECRET not set");
+let account_id = std::env::var("DOORPASSES_ACCOUNT_ID")
+    .expect("DOORPASSES_ACCOUNT_ID not set");
+let shared_secret = std::env::var("DOORPASSES_SHARED_SECRET")
+    .expect("DOORPASSES_SHARED_SECRET not set");
 
-let client = Wusul::new(account_id, shared_secret)?;
+let client = DoorPasses::new(account_id, shared_secret)?;
 ```
 
 ### Custom Configuration
 
 ```rust
-use wusul::{Wusul, WusulConfig};
+use doorpasses::{DoorPasses, DoorPassesConfig};
 use std::time::Duration;
 
-let config = WusulConfig::new(
+let config = DoorPassesConfig::new(
     "account_id".to_string(),
     "shared_secret".to_string()
 )
-.with_base_url("https://api.staging.wusul.io".to_string())
+.with_base_url("https://api.staging.doorpasses.io".to_string())
 .with_timeout(Duration::from_secs(60));
 
-let client = Wusul::with_config(config)?;
+let client = DoorPasses::with_config(config)?;
 ```
 
 ## Next Steps

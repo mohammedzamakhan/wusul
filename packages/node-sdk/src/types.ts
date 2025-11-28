@@ -1,7 +1,7 @@
 /**
- * Configuration options for the Wusul client
+ * Configuration options for the DoorPasses client
  */
-export interface WusulConfig {
+export interface DoorPassesConfig {
   accountId: string;
   sharedSecret: string;
   baseUrl?: string;
@@ -11,7 +11,7 @@ export interface WusulConfig {
 /**
  * Common response wrapper
  */
-export interface WusulResponse<T> {
+export interface DoorPassesResponse<T> {
   success: boolean;
   data?: T;
   error?: string;

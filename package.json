@@ -1,7 +1,7 @@
 {
-  "name": "wusul",
+  "name": "doorpasses",
   "version": "1.0.0",
-  "description": "Digital Access Control Platform - Monorepo - وصول",
+  "description": "Digital Access Control Platform - Monorepo - DoorPasses",
   "private": true,
   "workspaces": [
     "apps/*",
@@ -46,7 +46,7 @@
     "sdk",
     "monorepo"
   ],
-  "author": "Wusul Team",
+  "author": "DoorPasses Team",
   "license": "UNLICENSED",
   "dependencies": {
     "@prisma/client": "^5.22.0",

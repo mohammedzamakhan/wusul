@@ -7,21 +7,21 @@
     "build": {
       "executor": "nx:run-commands",
       "options": {
-        "command": "dotnet build Wusul.sln --configuration Release",
+        "command": "dotnet build DoorPasses.sln --configuration Release",
         "cwd": "packages/csharp-sdk"
       }
     },
     "test": {
       "executor": "nx:run-commands",
       "options": {
-        "command": "dotnet test Wusul.sln --logger \"console;verbosity=detailed\"",
+        "command": "dotnet test DoorPasses.sln --logger \"console;verbosity=detailed\"",
         "cwd": "packages/csharp-sdk"
       }
     },
     "pack": {
       "executor": "nx:run-commands",
       "options": {
-        "command": "dotnet pack Wusul.csproj -c Release -o ./dist",
+        "command": "dotnet pack DoorPasses.csproj -c Release -o ./dist",
         "cwd": "packages/csharp-sdk"
       },
       "dependsOn": ["build"]
@@ -29,7 +29,7 @@
     "clean": {
       "executor": "nx:run-commands",
       "options": {
-        "command": "dotnet clean Wusul.sln",
+        "command": "dotnet clean DoorPasses.sln",
         "cwd": "packages/csharp-sdk"
       }
     }

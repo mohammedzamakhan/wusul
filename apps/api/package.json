@@ -1,8 +1,8 @@
 {
-  "name": "@wusul/api",
+  "name": "@doorpasses/api",
   "version": "1.0.0",
   "private": true,
-  "description": "Digital Access Control Platform API for MENA Region - وصول",
+  "description": "Digital Access Control Platform API for MENA Region - DoorPasses",
   "main": "dist/server.js",
   "scripts": {
     "dev": "tsx watch src/server.ts",
